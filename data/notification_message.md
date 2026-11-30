@@ -1,7 +1,7 @@
 # SuperCoach War Room status changes — Round 27
 
-Detected: 2026-11-18T01:53:08.801Z
+Detected: 2026-11-30T02:51:47.962Z
 
-- **James Tedesco** (SYD): NAMED → EXPECTED
-  - No current club team-list truth. Source missing/uncertain; treated as expected, not confirmed NOT_NAMED.
-  - Source: Current club team-list not confirmed
+- **Tolutau Koula** (MAN): EXPECTED → INJURED
+  - Acl confirmed near player on injury article (Zero Tackle): Round 1.
+  - Source: Zero Tackle

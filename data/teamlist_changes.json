@@ -1,22 +1,5 @@
 [
   {
-    "player": "Mitchell Moses",
-    "team": "PAR",
-    "from": "NAMED",
-    "to": "EXPECTED",
-    "reason": "No current club team-list truth. Source missing/uncertain; treated as expected, not confirmed NOT_NAMED.",
-    "detectedAt": "2026-10-30T13:22:20.936Z",
-    "sources": [
-      {
-        "type": "source_missing",
-        "name": "Current club team-list not confirmed",
-        "url": "data/status_truth.json",
-        "updatedAt": "2026-10-30T13:22:20.936Z"
-      }
-    ],
-    "round": 27
-  },
-  {
     "player": "Mitchell Woods",
     "team": "CAN",
     "from": "NOT_NAMED",
@@ -8965,6 +8948,23 @@
         "name": "Current club team-list not confirmed",
         "url": "data/status_truth.json",
         "updatedAt": "2026-11-18T01:53:08.801Z"
+      }
+    ],
+    "round": 27
+  },
+  {
+    "player": "Tolutau Koula",
+    "team": "MAN",
+    "from": "EXPECTED",
+    "to": "INJURED",
+    "reason": "Acl confirmed near player on injury article (Zero Tackle): Round 1.",
+    "detectedAt": "2026-11-30T02:51:47.962Z",
+    "sources": [
+      {
+        "type": "injury",
+        "name": "Zero Tackle",
+        "url": "https://www.zerotackle.com/foran-provides-promising-injury-update-on-manly-playmaker-262090/",
+        "updatedAt": "2026-11-30T02:51:47.962Z"
       }
     ],
     "round": 27
