@@ -1,20 +1,20 @@
 {
-  "updated": "2026-11-30T02:51:47.962Z",
+  "updated": "2026-11-30T13:05:39.975Z",
   "round": 27,
   "newChanges": [
     {
       "player": "Tolutau Koula",
       "team": "MAN",
-      "from": "EXPECTED",
-      "to": "INJURED",
-      "reason": "Acl confirmed near player on injury article (Zero Tackle): Round 1.",
-      "detectedAt": "2026-11-30T02:51:47.962Z",
+      "from": "INJURED",
+      "to": "EXPECTED",
+      "reason": "No current club team-list truth. Source missing/uncertain; treated as expected, not confirmed NOT_NAMED.",
+      "detectedAt": "2026-11-30T13:05:39.975Z",
       "sources": [
         {
-          "type": "injury",
-          "name": "Zero Tackle",
-          "url": "https://www.zerotackle.com/foran-provides-promising-injury-update-on-manly-playmaker-262090/",
-          "updatedAt": "2026-11-30T02:51:47.962Z"
+          "type": "source_missing",
+          "name": "Current club team-list not confirmed",
+          "url": "data/status_truth.json",
+          "updatedAt": "2026-11-30T13:05:39.975Z"
         }
       ],
       "round": 27
