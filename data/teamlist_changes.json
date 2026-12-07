@@ -1,22 +1,5 @@
 [
   {
-    "player": "Moala Graham-Taufa",
-    "team": "STH",
-    "from": "NOT_NAMED",
-    "to": "EXPECTED",
-    "reason": "No current club team-list truth. Source missing/uncertain; treated as expected, not confirmed NOT_NAMED.",
-    "detectedAt": "2026-10-30T13:22:20.936Z",
-    "sources": [
-      {
-        "type": "source_missing",
-        "name": "Current club team-list not confirmed",
-        "url": "data/status_truth.json",
-        "updatedAt": "2026-10-30T13:22:20.936Z"
-      }
-    ],
-    "round": 27
-  },
-  {
     "player": "Moeaki Fotuaika",
     "team": "GLD",
     "from": "NAMED",
@@ -8965,6 +8948,23 @@
         "name": "Current club team-list not confirmed",
         "url": "data/status_truth.json",
         "updatedAt": "2026-11-30T13:05:39.975Z"
+      }
+    ],
+    "round": 27
+  },
+  {
+    "player": "Xavier Coates",
+    "team": "MEL",
+    "from": "EXPECTED",
+    "to": "INJURED",
+    "reason": "Acl confirmed near player on injury article (Zero Tackle): Season.",
+    "detectedAt": "2026-12-07T16:03:18.982Z",
+    "sources": [
+      {
+        "type": "injury",
+        "name": "Zero Tackle",
+        "url": "https://www.zerotackle.com/melbourne-storm-rocked-as-bronson-xerri-suffers-horror-injury-262364/",
+        "updatedAt": "2026-12-07T16:03:18.982Z"
       }
     ],
     "round": 27
