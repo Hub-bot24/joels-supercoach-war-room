@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T23:26:23.280Z",
+  "updated": "2026-12-07T04:27:59.779Z",
   "round": 27,
   "source": "Open-Meteo hourly forecast API",
   "status": "fresh",
@@ -98,42 +98,14 @@
       "lat": -28.0064,
       "lon": 153.3783,
       "timezone": "Australia/Brisbane",
-      "weatherStatus": "updated",
-      "gameWindow": {
-        "from": "2026-09-04T17:30",
-        "to": "2026-09-04T19:50",
-        "gameMinutes": 110
-      },
-      "gameWindowWeather": [
-        {
-          "time": "2026-09-04T18:00",
-          "phase": "game_window",
-          "temperature_2m": 20.4,
-          "precipitation_probability": 0,
-          "precipitation_mm": 0,
-          "wind_speed_10m": 8.6,
-          "wind_gusts_10m": 19.8
-        },
-        {
-          "time": "2026-09-04T19:00",
-          "phase": "game_window",
-          "temperature_2m": 19.8,
-          "precipitation_probability": 0,
-          "precipitation_mm": 0,
-          "wind_speed_10m": 9.1,
-          "wind_gusts_10m": 16.6
-        }
-      ],
+      "weatherStatus": "source_failed",
+      "gameWindowWeather": [],
       "weatherRisk": {
-        "label": "Low",
         "score": 0,
-        "maxRainProbability": 0,
-        "totalGameRainMm": 0,
-        "maxWindKmh": 9.1,
-        "maxGustKmh": 19.8,
-        "avgTemp": 20.1,
-        "reasons": [],
-        "captainImpact": "Low weather risk over game window. Normal captain logic applies."
+        "label": "Unknown",
+        "reasons": [
+          "400 https://api.open-meteo.com/v1/forecast?latitude=-28.0064&longitude=153.3783&hourly=temperature_2m%2Cprecipitation_probability%2Cprecipitation%2Cwind_speed_10m%2Cwind_gusts_10m&timezone=Australia%2FBrisbane&start_date=2026-09-04&end_date=2026-09-04"
+        ]
       }
     },
     {
@@ -360,42 +332,14 @@
       "lat": -33.889,
       "lon": 151.225,
       "timezone": "Australia/Sydney",
-      "weatherStatus": "updated",
-      "gameWindow": {
-        "from": "2026-09-04T19:30",
-        "to": "2026-09-04T21:50",
-        "gameMinutes": 110
-      },
-      "gameWindowWeather": [
-        {
-          "time": "2026-09-04T20:00",
-          "phase": "game_window",
-          "temperature_2m": 17,
-          "precipitation_probability": 0,
-          "precipitation_mm": 0,
-          "wind_speed_10m": 10.5,
-          "wind_gusts_10m": 23.4
-        },
-        {
-          "time": "2026-09-04T21:00",
-          "phase": "game_window",
-          "temperature_2m": 16.6,
-          "precipitation_probability": 0,
-          "precipitation_mm": 0,
-          "wind_speed_10m": 4.2,
-          "wind_gusts_10m": 20.9
-        }
-      ],
+      "weatherStatus": "source_failed",
+      "gameWindowWeather": [],
       "weatherRisk": {
-        "label": "Low",
         "score": 0,
-        "maxRainProbability": 0,
-        "totalGameRainMm": 0,
-        "maxWindKmh": 10.5,
-        "maxGustKmh": 23.4,
-        "avgTemp": 16.8,
-        "reasons": [],
-        "captainImpact": "Low weather risk over game window. Normal captain logic applies."
+        "label": "Unknown",
+        "reasons": [
+          "400 https://api.open-meteo.com/v1/forecast?latitude=-33.889&longitude=151.225&hourly=temperature_2m%2Cprecipitation_probability%2Cprecipitation%2Cwind_speed_10m%2Cwind_gusts_10m&timezone=Australia%2FSydney&start_date=2026-09-04&end_date=2026-09-04"
+        ]
       }
     }
   ],
@@ -492,42 +436,14 @@
       "lat": -28.0064,
       "lon": 153.3783,
       "timezone": "Australia/Brisbane",
-      "weatherStatus": "updated",
-      "gameWindow": {
-        "from": "2026-09-04T17:30",
-        "to": "2026-09-04T19:50",
-        "gameMinutes": 110
-      },
-      "gameWindowWeather": [
-        {
-          "time": "2026-09-04T18:00",
-          "phase": "game_window",
-          "temperature_2m": 20.4,
-          "precipitation_probability": 0,
-          "precipitation_mm": 0,
-          "wind_speed_10m": 8.6,
-          "wind_gusts_10m": 19.8
-        },
-        {
-          "time": "2026-09-04T19:00",
-          "phase": "game_window",
-          "temperature_2m": 19.8,
-          "precipitation_probability": 0,
-          "precipitation_mm": 0,
-          "wind_speed_10m": 9.1,
-          "wind_gusts_10m": 16.6
-        }
-      ],
+      "weatherStatus": "source_failed",
+      "gameWindowWeather": [],
       "weatherRisk": {
-        "label": "Low",
         "score": 0,
-        "maxRainProbability": 0,
-        "totalGameRainMm": 0,
-        "maxWindKmh": 9.1,
-        "maxGustKmh": 19.8,
-        "avgTemp": 20.1,
-        "reasons": [],
-        "captainImpact": "Low weather risk over game window. Normal captain logic applies."
+        "label": "Unknown",
+        "reasons": [
+          "400 https://api.open-meteo.com/v1/forecast?latitude=-28.0064&longitude=153.3783&hourly=temperature_2m%2Cprecipitation_probability%2Cprecipitation%2Cwind_speed_10m%2Cwind_gusts_10m&timezone=Australia%2FBrisbane&start_date=2026-09-04&end_date=2026-09-04"
+        ]
       }
     },
     {
@@ -754,42 +670,14 @@
       "lat": -33.889,
       "lon": 151.225,
       "timezone": "Australia/Sydney",
-      "weatherStatus": "updated",
-      "gameWindow": {
-        "from": "2026-09-04T19:30",
-        "to": "2026-09-04T21:50",
-        "gameMinutes": 110
-      },
-      "gameWindowWeather": [
-        {
-          "time": "2026-09-04T20:00",
-          "phase": "game_window",
-          "temperature_2m": 17,
-          "precipitation_probability": 0,
-          "precipitation_mm": 0,
-          "wind_speed_10m": 10.5,
-          "wind_gusts_10m": 23.4
-        },
-        {
-          "time": "2026-09-04T21:00",
-          "phase": "game_window",
-          "temperature_2m": 16.6,
-          "precipitation_probability": 0,
-          "precipitation_mm": 0,
-          "wind_speed_10m": 4.2,
-          "wind_gusts_10m": 20.9
-        }
-      ],
+      "weatherStatus": "source_failed",
+      "gameWindowWeather": [],
       "weatherRisk": {
-        "label": "Low",
         "score": 0,
-        "maxRainProbability": 0,
-        "totalGameRainMm": 0,
-        "maxWindKmh": 10.5,
-        "maxGustKmh": 23.4,
-        "avgTemp": 16.8,
-        "reasons": [],
-        "captainImpact": "Low weather risk over game window. Normal captain logic applies."
+        "label": "Unknown",
+        "reasons": [
+          "400 https://api.open-meteo.com/v1/forecast?latitude=-33.889&longitude=151.225&hourly=temperature_2m%2Cprecipitation_probability%2Cprecipitation%2Cwind_speed_10m%2Cwind_gusts_10m&timezone=Australia%2FSydney&start_date=2026-09-04&end_date=2026-09-04"
+        ]
       }
     }
   ],
@@ -798,6 +686,16 @@
       "match": "Broncos v Bulldogs",
       "venue": "Accor Stadium",
       "reason": "400 https://api.open-meteo.com/v1/forecast?latitude=-33.8472&longitude=151.0634&hourly=temperature_2m%2Cprecipitation_probability%2Cprecipitation%2Cwind_speed_10m%2Cwind_gusts_10m&timezone=Australia%2FSydney&start_date=2026-09-03&end_date=2026-09-03"
+    },
+    {
+      "match": "Dolphins v Titans",
+      "venue": "Cbus Super Stadium",
+      "reason": "400 https://api.open-meteo.com/v1/forecast?latitude=-28.0064&longitude=153.3783&hourly=temperature_2m%2Cprecipitation_probability%2Cprecipitation%2Cwind_speed_10m%2Cwind_gusts_10m&timezone=Australia%2FBrisbane&start_date=2026-09-04&end_date=2026-09-04"
+    },
+    {
+      "match": "Rabbitohs v Roosters",
+      "venue": "Allianz Stadium",
+      "reason": "400 https://api.open-meteo.com/v1/forecast?latitude=-33.889&longitude=151.225&hourly=temperature_2m%2Cprecipitation_probability%2Cprecipitation%2Cwind_speed_10m%2Cwind_gusts_10m&timezone=Australia%2FSydney&start_date=2026-09-04&end_date=2026-09-04"
     }
   ]
 }
