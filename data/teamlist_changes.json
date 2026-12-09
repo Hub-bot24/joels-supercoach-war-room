@@ -1,22 +1,5 @@
 [
   {
-    "player": "Moeaki Fotuaika",
-    "team": "GLD",
-    "from": "NAMED",
-    "to": "EXPECTED",
-    "reason": "No current club team-list truth. Source missing/uncertain; treated as expected, not confirmed NOT_NAMED.",
-    "detectedAt": "2026-10-30T13:22:20.936Z",
-    "sources": [
-      {
-        "type": "source_missing",
-        "name": "Current club team-list not confirmed",
-        "url": "data/status_truth.json",
-        "updatedAt": "2026-10-30T13:22:20.936Z"
-      }
-    ],
-    "round": 27
-  },
-  {
     "player": "Morgan Gannon",
     "team": "NZL",
     "from": "NAMED",
@@ -8965,6 +8948,23 @@
         "name": "Zero Tackle",
         "url": "https://www.zerotackle.com/melbourne-storm-rocked-as-bronson-xerri-suffers-horror-injury-262364/",
         "updatedAt": "2026-12-07T16:03:18.982Z"
+      }
+    ],
+    "round": 27
+  },
+  {
+    "player": "Xavier Coates",
+    "team": "MEL",
+    "from": "INJURED",
+    "to": "NOT_NAMED",
+    "reason": "Current club team list loaded for club and player was not in that list.",
+    "detectedAt": "2026-12-09T02:10:30.988Z",
+    "sources": [
+      {
+        "type": "teamlist",
+        "name": "Parsed current team-list source",
+        "url": "data/teamlists.json",
+        "updatedAt": "2026-12-09T02:10:30.988Z"
       }
     ],
     "round": 27

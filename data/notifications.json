@@ -1,6 +1,24 @@
 {
-  "updated": "2026-12-08T16:44:35.809Z",
+  "updated": "2026-12-09T02:10:30.988Z",
   "round": 27,
-  "newChanges": [],
+  "newChanges": [
+    {
+      "player": "Xavier Coates",
+      "team": "MEL",
+      "from": "INJURED",
+      "to": "NOT_NAMED",
+      "reason": "Current club team list loaded for club and player was not in that list.",
+      "detectedAt": "2026-12-09T02:10:30.988Z",
+      "sources": [
+        {
+          "type": "teamlist",
+          "name": "Parsed current team-list source",
+          "url": "data/teamlists.json",
+          "updatedAt": "2026-12-09T02:10:30.988Z"
+        }
+      ],
+      "round": 27
+    }
+  ],
   "allChangeCount": 500
 }
