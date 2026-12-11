@@ -1,39 +1,5 @@
 [
   {
-    "player": "Moses Leo",
-    "team": "MEL",
-    "from": "NAMED",
-    "to": "EXPECTED",
-    "reason": "No current club team-list truth. Source missing/uncertain; treated as expected, not confirmed NOT_NAMED.",
-    "detectedAt": "2026-10-30T13:22:20.936Z",
-    "sources": [
-      {
-        "type": "source_missing",
-        "name": "Current club team-list not confirmed",
-        "url": "data/status_truth.json",
-        "updatedAt": "2026-10-30T13:22:20.936Z"
-      }
-    ],
-    "round": 27
-  },
-  {
-    "player": "Moses Leota",
-    "team": "PEN",
-    "from": "NAMED",
-    "to": "EXPECTED",
-    "reason": "No current club team-list truth. Source missing/uncertain; treated as expected, not confirmed NOT_NAMED.",
-    "detectedAt": "2026-10-30T13:22:20.936Z",
-    "sources": [
-      {
-        "type": "source_missing",
-        "name": "Current club team-list not confirmed",
-        "url": "data/status_truth.json",
-        "updatedAt": "2026-10-30T13:22:20.936Z"
-      }
-    ],
-    "round": 27
-  },
-  {
     "player": "Moses Suli",
     "team": "STG",
     "from": "NAMED",
@@ -9049,6 +9015,40 @@
         "name": "Zero Tackle",
         "url": "https://www.zerotackle.com/acl-carnage-wests-tigers-hit-by-serious-knee-injury-to-returning-star-262368/",
         "updatedAt": "2026-12-10T21:23:16.392Z"
+      }
+    ],
+    "round": 27
+  },
+  {
+    "player": "Marcelo Montoya",
+    "team": "CAN",
+    "from": "INJURED",
+    "to": "NOT_NAMED",
+    "reason": "Current club team list loaded for club and player was not in that list.",
+    "detectedAt": "2026-12-11T11:02:14.293Z",
+    "sources": [
+      {
+        "type": "teamlist",
+        "name": "Parsed current team-list source",
+        "url": "data/teamlists.json",
+        "updatedAt": "2026-12-11T11:02:14.293Z"
+      }
+    ],
+    "round": 27
+  },
+  {
+    "player": "Taylan May",
+    "team": "WST",
+    "from": "INJURED",
+    "to": "NOT_NAMED",
+    "reason": "Current club team list loaded for club and player was not in that list.",
+    "detectedAt": "2026-12-11T11:02:14.293Z",
+    "sources": [
+      {
+        "type": "teamlist",
+        "name": "Parsed current team-list source",
+        "url": "data/teamlists.json",
+        "updatedAt": "2026-12-11T11:02:14.293Z"
       }
     ],
     "round": 27
