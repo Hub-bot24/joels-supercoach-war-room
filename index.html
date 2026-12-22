@@ -4922,6 +4922,20 @@ a:focus-visible{
 #level3 .level-player-cell b{font-weight:800;color:#f8fafc}
 #level3 .level-team-badge{width:24px;height:24px;border-radius:50%;flex:0 0 auto}
 #level3 td.small{color:#93a5c9;font-size:11.5px;line-height:1.4;max-width:340px}
+/* Real rank (position in the already-sorted-by-expected-score list) and a
+   relative expected-score bar (width scaled against the real max in the
+   visible rows) - both derived purely from the same numbers already shown,
+   never invented, so the top of the real board reads at a glance. */
+#level3 .l3-rank-col{width:40px;text-align:center;padding-left:10px!important;padding-right:4px!important}
+#level3 .l3-rank-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:7px;font-size:11px;font-weight:900;font-family:var(--font-mono);color:#93a5c9}
+#level3 .l3-rank-top .l3-rank-badge{color:#0b1626}
+#level3 .l3-rank-1 .l3-rank-badge{background:linear-gradient(135deg,#ffe28a,#d4a017);box-shadow:0 0 14px rgba(212,160,23,.55)}
+#level3 .l3-rank-2 .l3-rank-badge{background:linear-gradient(135deg,#eef2f8,#aab7c9);box-shadow:0 0 12px rgba(170,183,201,.4)}
+#level3 .l3-rank-3 .l3-rank-badge{background:linear-gradient(135deg,#e3b58a,#b2764a);box-shadow:0 0 12px rgba(178,118,74,.4)}
+#level3 tr:has(.l3-rank-top) td{background:linear-gradient(90deg,rgba(56,189,248,.05),transparent 60%)}
+#level3 .l3-expected-cell{position:relative;display:inline-flex;align-items:center;padding:3px 10px 3px 0;min-width:58px}
+#level3 .l3-expected-bar{position:absolute;left:0;top:1px;bottom:1px;border-radius:6px;background:linear-gradient(90deg,rgba(56,189,248,.32),rgba(56,189,248,.08));z-index:0}
+#level3 .l3-expected-cell b{position:relative;z-index:1;padding-left:8px;color:#f8fafc}
 @media(max-width:920px){#level3 .l3-shell,#trade .l3-shell,#explorer .l3-shell{padding:12px}#level3 .l3-hero,#trade .l3-hero,#explorer .l3-hero{padding:18px 20px}}
 
 #bye .bye-round-grid{
@@ -9977,7 +9991,16 @@ function renderLevel3(){
      </div>
     </div>
    </div>
-   <div class="l3-table-card"><div class="tbl-scroll"><table><thead><tr><th>Player</th><th>Pos</th><th>Team</th><th>Floor</th><th>Expected</th><th>Ceiling</th><th>Risk</th><th>Status</th><th>Why</th></tr></thead><tbody>${rows.map(row => { const p = row.p, pr = row.pr; return `<tr><td><span class="level-player-cell">${teamIconHtml(p,'level-team-badge')}<b class="player-name-link" role="button" tabindex="0" onpointerdown="event.preventDefault();event.stopPropagation();event.stopImmediatePropagation()" onclick="event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();openPlayerCard('${window.jsq(p.name)}')">${esc(p.name)}</b></span></td><td>${esc(positionText(p))}</td><td>${esc(p.team||'')}</td><td>${pr.floor}</td><td><b>${pr.expected}</b></td><td>${pr.ceiling}</td><td>${projectionRiskPill(pr)}</td><td>${statusPill(p)}</td><td class="small">${(pr.reasons||[]).slice(0,2).map(esc).join(' | ')}</td></tr>`; }).join('')}</tbody></table></div></div>
+   <div class="l3-table-card"><div class="tbl-scroll"><table><thead><tr><th class="l3-rank-col">#</th><th>Player</th><th>Pos</th><th>Team</th><th>Floor</th><th>Expected</th><th>Ceiling</th><th>Risk</th><th>Status</th><th>Why</th></tr></thead><tbody>${(() => {
+     const maxExpected = rows.length ? Math.max(...rows.map(row => row.pr.expected || 0)) : 0;
+     return rows.map((row, i) => {
+      const p = row.p, pr = row.pr;
+      const rank = i + 1;
+      const rankCls = rank <= 3 ? ` l3-rank-top l3-rank-${rank}` : '';
+      const barPct = maxExpected > 0 ? Math.max(4, Math.round((pr.expected || 0) / maxExpected * 100)) : 0;
+      return `<tr><td class="l3-rank-col${rankCls}"><span class="l3-rank-badge">${rank}</span></td><td><span class="level-player-cell">${teamIconHtml(p,'level-team-badge')}<b class="player-name-link" role="button" tabindex="0" onpointerdown="event.preventDefault();event.stopPropagation();event.stopImmediatePropagation()" onclick="event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();openPlayerCard('${window.jsq(p.name)}')">${esc(p.name)}</b></span></td><td>${esc(positionText(p))}</td><td>${esc(p.team||'')}</td><td>${pr.floor}</td><td><span class="l3-expected-cell"><span class="l3-expected-bar" style="width:${barPct}%"></span><b>${pr.expected}</b></span></td><td>${pr.ceiling}</td><td>${projectionRiskPill(pr)}</td><td>${statusPill(p)}</td><td class="small">${(pr.reasons||[]).slice(0,2).map(esc).join(' | ')}</td></tr>`;
+     }).join('');
+    })()}</tbody></table></div></div>
    ${renderProjectionAccuracy()}
    ${formRadarCardHtml()}
   </div>`;
