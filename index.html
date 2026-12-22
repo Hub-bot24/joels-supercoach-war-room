@@ -7486,11 +7486,8 @@ const ProjectionEngine={
    gk=this.goalKickingImpact(p,fixture||{}),
    aging=this.agingCurveImpact(p);
   const minutesMod=this.roleModifier(p,reasons),
-   roleMod=0,
-   positional=this.positionalMatchupImpact(p,fixture||{},reasons),
-   statusMod=0,
-   gameEnvironment=0;
-  let expected=baseInfo.adjustedBase+minutesMod+roleMod+positional.expected+weather.expected+gk.expected+teamContext.expected+aging.expected+gameEnvironment+statusMod;
+   positional=this.positionalMatchupImpact(p,fixture||{},reasons);
+  let expected=baseInfo.adjustedBase+minutesMod+positional.expected+weather.expected+gk.expected+teamContext.expected+aging.expected;
   if(this.zeroStatus(status)){expected=0;reasons.push(status?.reason||status?.label||'Unavailable')}
   if(statusKey==='expected')uncertainty.push('Team list not final');
   if(weatherProfile.source==='estimated')uncertainty.push('Weather estimated');
@@ -7514,7 +7511,7 @@ const ProjectionEngine={
    trendState:trend,
    weightsUsed:baseInfo.weightsUsed,
    volatility,
-   modifiers:{minutes:minutesMod,role:roleMod,opponent:positional.expected,positionalMatchup:positional.expected,weather:weather.expected,status:statusMod,goalKicking:gk.expected,teammateContext:teamContext.expected,teammateSynergy:teamContext.expected,aging:aging.expected,gameEnvironment},
+   modifiers:{minutes:minutesMod,opponent:positional.expected,positionalMatchup:positional.expected,weather:weather.expected,goalKicking:gk.expected,teammateContext:teamContext.expected,teammateSynergy:teamContext.expected,aging:aging.expected},
    positionalMatchup:{expected:positional.expected,source:positional.source,empirical:positional.empirical},
    teammateSynergy:{expected:teamContext.expected,hub:teamContext.hub||null,hubOut:!!teamContext.hubOut},
    agingCurve:{expected:aging.expected,active:false},
