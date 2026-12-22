@@ -7319,13 +7319,22 @@ const ProjectionEngine={
  opponentCode(p,fixture){const home=String(fixture?.homeTeam||'').toUpperCase(),away=String(fixture?.awayTeam||'').toUpperCase();if(!home&&!away)return '';return this.teamCode(p)===home?away:home},
  isHomeFixture(p,fixture){return this.teamCode(p)===String(fixture?.homeTeam||'').toUpperCase()},
  opponentDifficultyValue(p,code){const rec=App.opponentDifficulty?.[code]||{};const pos=this.playerPosition(p);return safeNum(rec[pos]??rec.overall??0)},
+ // Independent rounds required before a bucket is trusted as 'empirical' in
+ // the live app. build-positional-matchups.mjs will *publish* a bucket from
+ // as few as 3 distinct rounds (its own cold-start floor), but a round is
+ // the only independent unit of evidence here (see that script's header) -
+ // 3 is still a thin base to hang a live projection label on, so this
+ // engine applies the stricter per-position confidence bar the rest of the
+ // codebase already uses for "don't report a number you can't trust yet"
+ // (MIN_SAMPLES_POSITION=5 in scripts/build-projection-accuracy.mjs).
+ MIN_EMPIRICAL_ROUNDS:5,
  positionalMatchupValue(p,code){
   const pos=this.playerPosition(p);
   const empirical=App.positionalMatchupsV2?.teams?.[code];
   if(empirical){
    const posRec=empirical[pos];
-   if(posRec)return {score:safeNum(posRec.score),source:'empirical',samples:posRec.samples,rounds:posRec.rounds};
-   if(empirical.overall)return {score:safeNum(empirical.overall.score),source:'empirical-overall',samples:empirical.overall.samples,rounds:empirical.overall.rounds};
+   if(posRec&&posRec.rounds>=this.MIN_EMPIRICAL_ROUNDS)return {score:safeNum(posRec.score),source:'empirical',samples:posRec.samples,rounds:posRec.rounds};
+   if(empirical.overall&&empirical.overall.rounds>=this.MIN_EMPIRICAL_ROUNDS)return {score:safeNum(empirical.overall.score),source:'empirical-overall',samples:empirical.overall.samples,rounds:empirical.overall.rounds};
   }
   const starterRec=App.opponentDifficulty?.[code];
   if(starterRec){
