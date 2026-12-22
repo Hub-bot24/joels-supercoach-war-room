@@ -6456,7 +6456,16 @@ function finalizeSeasonJournalEntries(){
  let changed=false;
  for(const entry of App.seasonJournal){
   if(entry.actualScore!=null)continue;
-  if(entry.round>maxRound)continue;
+  // Strictly less than, never equal: maxRound is "the highest round ANY
+  // single player has a real entry for", not "every player's round N is
+  // in yet" - the capture pipeline fills players in gradually, so the
+  // round AT maxRound is very likely still mid-capture. Only once a LATER
+  // round starts appearing anywhere is round N's capture proven done,
+  // because the pipeline has moved on. Treating round===maxRound as done
+  // would score an absent fielded player as a guessed 0 (bye/DNP) when
+  // the real reason is "not captured yet" - exactly the guess this app's
+  // Golden Rule forbids.
+  if(entry.round>=maxRound)continue;
   const result=computeActualRoundScore(entry,scores);
   if(!result)continue;
   entry.actualScore=result.total;
