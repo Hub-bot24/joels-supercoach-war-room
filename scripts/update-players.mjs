@@ -1067,6 +1067,37 @@ async function main() {
     return;
   }
 
+  // TEST ONLY - temporary diagnostic, removed before merge. Not part of the
+  // real pipeline. Tries real candidate URL patterns against the live
+  // source to find which one (if any) still serves real season-2026 data,
+  // now that TeamPricesAndBEs.php/TeamBEs.php appear to have rolled over to
+  // next season's default content. Exits before any real logic runs so
+  // this can never affect committed data.
+  if (process.env.DIAGNOSE_SEASON_ROLLOVER === "true") {
+    const candidates = [
+      "https://www.nrlsupercoachstats.com/TeamPricesAndBEs.php",
+      "https://www.nrlsupercoachstats.com/TeamPricesAndBEs.php?year=2026",
+      "https://www.nrlsupercoachstats.com/TeamPricesAndBEs2026.php",
+      "https://www.nrlsupercoachstats.com/TeamBEs.php",
+      "https://www.nrlsupercoachstats.com/TeamBEs.php?year=2026",
+      "https://www.nrlsupercoachstats.com/TeamBEs2026.php",
+      "https://www.nrlsupercoachstats.com/playerlist.php",
+      "https://www.nrlsupercoachstats.com/playerlist.php?year=2026"
+    ];
+    for (const url of candidates) {
+      try {
+        const res = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
+        const html = await res.text();
+        const descMatch = /<meta name="description" content="([^"]*)"/i.exec(html || "");
+        const playerLinks = (html.match(/index\.php\?player=/g) || []).length;
+        console.log(`[DIAGNOSE] ${url}\n  status=${res.status} bytes=${html.length} playerLinks=${playerLinks}\n  description=${descMatch ? descMatch[1].slice(0, 140) : "(none)"}`);
+      } catch (err) {
+        console.log(`[DIAGNOSE] ${url}\n  ERROR: ${err.message}`);
+      }
+    }
+    return;
+  }
+
   const rows = await fetchSourceRows();
 
   const dppPlayers = await fetchDppPlayers();

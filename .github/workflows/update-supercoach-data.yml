@@ -37,6 +37,7 @@ jobs:
         id: run_updater
         env:
           FORCE_PRICE_UPDATE: ${{ inputs.force == true && 'true' || '' }}
+          DIAGNOSE_SEASON_ROLLOVER: "true"
         run: node scripts/update-players.mjs
 
       # TEST ONLY: diagnostic capture of the raw source responses so a
