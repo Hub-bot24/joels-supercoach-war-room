@@ -22,7 +22,16 @@ permissions:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: GitHub moved ubuntu-latest to the 26.04
+    # image on 2026-12-14, which Playwright 1.56.1 (pinned in package.json)
+    # doesn't support - the "Install Chromium for projection capture" step
+    # below would fail with "ERROR: Playwright does not support chromium on
+    # ubuntu26.04-x64" the next time this job reaches it for real (confirmed
+    # via the identical failure on browser-ui-tests.yml, same runner image,
+    # same Playwright version). Pin to a Playwright-supported image instead
+    # of bumping Playwright itself, which would risk unrelated behavior
+    # changes to the capture scripts.
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repo
