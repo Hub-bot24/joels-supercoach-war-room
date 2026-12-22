@@ -1,0 +1,22 @@
+name: TEST ONLY - diagnose season rollover
+
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run diagnostic
+        run: node scripts/diagnose-season-rollover.mjs
