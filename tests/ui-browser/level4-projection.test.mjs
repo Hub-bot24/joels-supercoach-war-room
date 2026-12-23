@@ -31,6 +31,13 @@ test("Level 4 engines are wired into the live ProjectionEngine and stay honest a
         };
       });
 
+      // Real, published minimums from the generator itself (never
+      // hardcoded here) - data/positional_matchups_v2.json's own
+      // minSamples/minRounds fields, loaded onto App.positionalMatchupsV2
+      // at boot.
+      const minSamples = App.positionalMatchupsV2?.minSamples ?? 0;
+      const minRounds = App.positionalMatchupsV2?.minRounds ?? 0;
+
       // Find a team where the synergy engine identifies a real primary
       // creator, to prove the generic (non-hardcoded) detection works.
       const teams = [...new Set(sample.map(p => p.team))];
@@ -41,7 +48,7 @@ test("Level 4 engines are wired into the live ProjectionEngine and stay honest a
         })
         .filter(Boolean);
 
-      return { projections, hubs, playerCount: App.players.length };
+      return { projections, hubs, playerCount: App.players.length, minSamples, minRounds };
     });
 
     assert.deepEqual(pageErrors, [], `expected zero uncaught JS exceptions, got: ${pageErrors.join(" | ")}`);
@@ -58,17 +65,24 @@ test("Level 4 engines are wired into the live ProjectionEngine and stay honest a
       assert.ok(pr.teammateSynergy, `${pr.name}: missing teammateSynergy breakdown`);
       assert.ok(pr.agingCurve, `${pr.name}: missing agingCurve breakdown`);
 
-      // Data-honesty regression check: only one real round of history has
-      // been captured in this repo so far, so no player should be able to
-      // claim an "empirical" positional matchup source yet. If this ever
-      // fires, either real history has genuinely accumulated (update the
-      // test) or the sample-size gate in build-positional-matchups.mjs
-      // broke and is publishing on too little data.
-      assert.notEqual(
-        pr.positionalMatchup.source,
-        "empirical",
-        `${pr.name}: claimed empirical positional matchup data with insufficient captured history`
-      );
+      // Data-honesty regression check: an "empirical" claim must be backed
+      // by at least as many real captured samples/rounds as
+      // build-positional-matchups.mjs's own published minSamples/minRounds
+      // (read from data/positional_matchups_v2.json itself, never
+      // hardcoded here, so this never drifts from the real generator).
+      // Real history has genuinely grown past 1 round since this test was
+      // first written - checking the real invariant instead of a
+      // point-in-time round count keeps this honest as more data arrives.
+      if (pr.positionalMatchup.source === "empirical") {
+        assert.ok(
+          pr.positionalMatchup.samples >= result.minSamples,
+          `${pr.name}: claimed empirical positional matchup data with only ${pr.positionalMatchup.samples} samples (minimum ${result.minSamples})`
+        );
+        assert.ok(
+          pr.positionalMatchup.rounds >= result.minRounds,
+          `${pr.name}: claimed empirical positional matchup data with only ${pr.positionalMatchup.rounds} rounds (minimum ${result.minRounds})`
+        );
+      }
 
       // Aging curve must stay an honest no-op until a real data source
       // exists - it must never silently start adjusting scores.

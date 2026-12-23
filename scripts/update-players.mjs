@@ -137,6 +137,33 @@ function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
+// Real, observed failure mode (2026-12-22, see a live forced run of
+// update-supercoach-data.yml): TeamPricesAndBEs.php and TeamBEs.php carry
+// no ?year= support and no per-season URL variant (both confirmed via a
+// live diagnostic - the query param is silently ignored, and
+// TeamPricesAndBEs2026.php/TeamBEs2026.php both 404). Once the real NRL
+// season's trading period ends, the source rolls these two pages' default
+// content over to the NEXT season - its own <meta description> read
+// "2027 Team Prices & BEs" while this app was still correctly tracking
+// season 2026. That's the source's own real end-of-season behaviour, not
+// a parse failure, so it gets its own named error instead of surfacing as
+// "matched 0 canonical identities", which reads like a scraper bug.
+class SourceSeasonRolloverError extends Error {
+  constructor(message, detectedSeason) {
+    super(message);
+    this.name = "SourceSeasonRolloverError";
+    this.detectedSeason = detectedSeason;
+  }
+}
+
+function detectSourceSeasonRollover(html, expectedSeason) {
+  const match = /<meta name="description" content="(\d{4}) /i.exec(html || "");
+  if (!match) return null;
+  const sourceSeason = Number(match[1]);
+  if (!Number.isFinite(sourceSeason) || sourceSeason === expectedSeason) return null;
+  return sourceSeason;
+}
+
 const FETCH_RETRY_DELAYS_MS = [2000, 5000, 10000];
 
 async function fetchOnce(url) {
@@ -330,6 +357,14 @@ async function fetchSourceRows() {
   console.log(`Fetching ${SOURCE_URL}`);
 
   const html = await fetchText(SOURCE_URL, "price-be-source");
+
+  const rolloverSeason = detectSourceSeasonRollover(html, SEASON);
+  if (rolloverSeason) {
+    throw new SourceSeasonRolloverError(
+      `${SOURCE_URL} is now showing ${rolloverSeason} data instead of ${SEASON} - the source has rolled over to next season (no ?year= or per-season URL variant exists for this page). Expected once this season's real trading period ends, not a parse failure.`,
+      rolloverSeason
+    );
+  }
 
   const rows = parseRowsFromHtml(html);
 
@@ -798,6 +833,14 @@ async function fetchTeamBEsRows() {
 
   const html = await fetchText(TEAM_BES_URL, "team-bes-source");
 
+  const rolloverSeason = detectSourceSeasonRollover(html, SEASON);
+  if (rolloverSeason) {
+    throw new SourceSeasonRolloverError(
+      `${TEAM_BES_URL} is now showing ${rolloverSeason} data instead of ${SEASON} - the source has rolled over to next season (no ?year= or per-season URL variant exists for this page). Expected once this season's real trading period ends, not a parse failure.`,
+      rolloverSeason
+    );
+  }
+
   const rows = parseTeamBEsRows(html);
 
   console.log(`Parsed ${rows.length} team-BEs rows`);
@@ -1067,13 +1110,20 @@ async function main() {
     return;
   }
 
-  const rows = await fetchSourceRows();
-
-  const dppPlayers = await fetchDppPlayers();
-
-  const playerListRows = await fetchPlayerListRows();
-
-  const teamBEsRows = await fetchTeamBEsRows();
+  let rows, dppPlayers, playerListRows, teamBEsRows;
+  try {
+    rows = await fetchSourceRows();
+    dppPlayers = await fetchDppPlayers();
+    playerListRows = await fetchPlayerListRows();
+    teamBEsRows = await fetchTeamBEsRows();
+  } catch (err) {
+    if (err instanceof SourceSeasonRolloverError) {
+      console.log(`Node player updater skipped this run - ${err.message}`);
+      await reportProceeded(false);
+      return;
+    }
+    throw err;
+  }
 
   if (!rows.length) {
     throw new Error("No usable player rows found");
@@ -1097,7 +1147,9 @@ export {
   parseAvgStatsHtml,
   computeNextPriceUpdateTarget,
   shouldFetchPricesNow,
-  appNameToSourceName
+  appNameToSourceName,
+  detectSourceSeasonRollover,
+  SourceSeasonRolloverError
 };
 
 const isDirectRun =

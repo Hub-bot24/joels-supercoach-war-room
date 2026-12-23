@@ -2975,6 +2975,18 @@ html,body{width:100%;min-height:100%;overflow-x:hidden;background:#02050b!import
 .explorer-filter{border:1px solid #29405f;background:#10213a;color:#dbeafe;border-radius:999px;padding:7px 10px;font-weight:900;cursor:pointer}
 .explorer-filter.active{background:#58a6ff;color:#06101d;border-color:#8cc6ff}
 .explorer-filter b{margin-left:5px;color:inherit}
+#explorer .explorer-result{display:flex;align-items:flex-start;gap:10px;padding-left:4px}
+#explorer .explorer-rank-col{flex:0 0 auto;width:30px;display:flex;justify-content:center;padding-top:2px}
+#explorer .explorer-rank-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:7px;font-size:11px;font-weight:900;font-family:var(--font-mono);color:#93a5c9}
+#explorer .explorer-rank-top .explorer-rank-badge{color:#0b1626}
+#explorer .explorer-rank-1 .explorer-rank-badge{background:linear-gradient(135deg,#ffe28a,#d4a017);box-shadow:0 0 14px rgba(212,160,23,.55)}
+#explorer .explorer-rank-2 .explorer-rank-badge{background:linear-gradient(135deg,#eef2f8,#aab7c9);box-shadow:0 0 12px rgba(170,183,201,.4)}
+#explorer .explorer-rank-3 .explorer-rank-badge{background:linear-gradient(135deg,#e3b58a,#b2764a);box-shadow:0 0 12px rgba(178,118,74,.4)}
+#explorer .explorer-rank-top{background:linear-gradient(90deg,rgba(56,189,248,.07),transparent 65%);border-radius:var(--radius-md)}
+#explorer .explorer-result-body{flex:1 1 auto;min-width:0}
+#explorer .explorer-expected-cell{position:relative;display:inline-flex;align-items:center;padding:2px 8px 2px 0;min-width:70px}
+#explorer .explorer-expected-bar{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,rgba(56,189,248,.3),rgba(56,189,248,.07));z-index:0}
+#explorer .explorer-expected-cell b{position:relative;z-index:1;padding-left:6px}
 /* =========================================================
    PLAYER PROFILE MODAL
    Click/tap player name opens profile. Card body still drags.
@@ -3255,7 +3267,7 @@ html,body{width:100%;min-height:100%;overflow-x:hidden;background:#02050b!import
   .player-profile-title{font-size:21px!important}
   .player-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
-.projection-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:5px;font-size:9px;line-height:1.05;color:#dbeafe}.projection-box span{display:flex;justify-content:space-between;gap:3px;border:1px solid rgba(88,166,255,.2);background:rgba(8,17,32,.72);border-radius:6px;padding:3px 4px;white-space:nowrap}.projection-box b{color:#fff;font-weight:950}.next5-panel{margin-top:14px;background:rgba(8,17,32,.88);border:1px solid rgba(88,166,255,.32);border-radius:14px;padding:10px;color:#f8fafc}.next5-panel h4{margin:0 0 8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}.next5-panel-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.08);font-size:12px}.next5-panel-row:first-of-type{border-top:0}.next5-panel-row b{text-align:right;color:#58a6ff;font-size:15px}.next5-panel-meta{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#dbeafe}.next5-panel-empty{font-size:12px;color:#bfd0e8;line-height:1.35}@media(max-width:720px){.projection-box{grid-template-columns:1fr;font-size:8px;gap:2px}.projection-box span{padding:2px 3px}.next5-panel-row{grid-template-columns:38px minmax(0,1fr) 38px;font-size:11px}}
+.projection-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:5px;font-size:9px;line-height:1.05;color:#dbeafe}.projection-box span{display:flex;justify-content:space-between;gap:3px;border:1px solid rgba(88,166,255,.2);background:rgba(8,17,32,.72);border-radius:6px;padding:3px 4px;white-space:nowrap}.projection-box b{color:#fff;font-weight:950}.next5-panel{margin-top:14px;background:rgba(8,17,32,.88);border:1px solid rgba(88,166,255,.32);border-radius:14px;padding:10px;color:#f8fafc}.next5-panel h4{margin:0 0 8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}.next5-panel-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.08);font-size:12px}.next5-panel-row:first-of-type{border-top:0}.next5-panel-row b{text-align:right;color:#58a6ff;font-size:15px}.next5-panel-meta{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#dbeafe}.next5-panel-empty{font-size:12px;color:#bfd0e8;line-height:1.35}.n5-spark{margin-top:8px}.n5-spark-cells{display:flex;gap:4px}.n5-cell{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:44px;padding:4px 2px 3px;border-radius:7px;background:rgba(8,17,32,.72);border:1px solid rgba(88,166,255,.2);overflow:hidden}.n5-cell b{position:relative;z-index:1;font-size:11px;color:#fff;font-weight:900}.n5-cell small{position:relative;z-index:1;color:#93a5c9;font-size:8px;margin-top:1px}.n5-bar{position:absolute;left:2px;right:2px;bottom:2px;border-radius:5px;background:linear-gradient(180deg,rgba(56,189,248,.55),rgba(56,189,248,.15));z-index:0}.n5-cell.n5-bye{background:rgba(255,255,255,.04);border-style:dashed}.n5-cell.n5-bye b{color:#93a5c9;font-size:9px}.n5-spark-total{margin-top:6px;font-size:11px;color:#bfd0e8}.n5-spark-total b{color:#58a6ff}.n5-spark-empty{font-size:11px;color:#bfd0e8;margin-top:6px}@media(max-width:720px){.projection-box{grid-template-columns:1fr;font-size:8px;gap:2px}.projection-box span{padding:2px 3px}.next5-panel-row{grid-template-columns:38px minmax(0,1fr) 38px;font-size:11px}}
 .formation-cv-badge{display:inline-grid;place-items:center;vertical-align:middle;margin-right:4px;width:16px;height:16px;min-width:16px;border-radius:999px;font-size:10px;font-weight:950;line-height:1;box-shadow:0 2px 5px rgba(0,0,0,.5);cursor:help}
 .formation-cv-captain{background:#facc15;color:#1a1400;border:2px solid #fff7d6}
 .formation-cv-vice{background:#58a6ff;color:#031326;border:2px solid #d6ecff;font-size:8px}
@@ -3276,7 +3288,7 @@ html,body{width:100%;min-height:100%;overflow-x:hidden;background:#02050b!import
 .trade-radar-grid{display:grid;gap:12px}
 .trade-radar-card{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:12px 14px}
 .trade-radar-side{display:flex;flex-direction:column;gap:2px;min-width:0}
-.trade-radar-label{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#93a5c9}
+.trade-radar-label{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#93a5c9}.trade-verdict-outlook{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}.trade-verdict-outlook-side .trade-radar-label{display:block;margin-bottom:6px}@media(max-width:640px){.trade-verdict-outlook{grid-template-columns:1fr}}
 .trade-radar-side b{font-size:15px;font-weight:950}
 .trade-radar-meta{font-size:11px;color:#bfd0e8;line-height:1.3}
 .trade-radar-risk{font-size:11px;color:#facc15;font-weight:800;line-height:1.3}
@@ -3333,11 +3345,19 @@ html,body{width:100%;min-height:100%;overflow-x:hidden;background:#02050b!import
 .season-chart-svg .season-axis-label{fill:var(--muted);font-size:10px;font-family:var(--font-mono)}
 .season-rounds-card{margin-top:18px;padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(8,17,32,.88)}
 .season-rounds-card h3{margin:0 0 12px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.season-round-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.06);font-size:13px;font-weight:700}
+.season-round-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 6px;border-top:1px solid rgba(255,255,255,.06);font-size:13px;font-weight:700;border-radius:8px}
 .season-round-row:first-of-type{border-top:0}
+.season-round-row .season-round-label{display:flex;align-items:center;gap:7px}
 .season-round-row .season-round-meta{color:var(--muted);font-weight:600;font-size:11px}
-.season-round-row .season-round-score{font-family:var(--font-mono);font-size:15px;color:#fff}
-.season-round-row .season-round-pending{font-family:var(--font-mono);font-size:12px;color:#f5c542;text-transform:uppercase;letter-spacing:.04em}
+.season-round-best{background:linear-gradient(90deg,rgba(212,160,23,.1),transparent 65%)}
+.season-best-badge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:7px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:#0b1626;background:linear-gradient(135deg,#ffe28a,#d4a017);box-shadow:0 0 12px rgba(212,160,23,.5)}
+.season-score-cell{position:relative;display:inline-flex;align-items:center;gap:4px;padding:3px 10px 3px 0;min-width:58px}
+.season-score-bar{position:absolute;left:0;top:1px;bottom:1px;border-radius:6px;background:linear-gradient(90deg,rgba(88,166,255,.32),rgba(88,166,255,.08));z-index:0}
+.season-score-cell b{position:relative;z-index:1;padding-left:8px;font-family:var(--font-mono);font-size:15px;color:#fff}
+.season-score-cell .season-score-unit{position:relative;z-index:1;font-size:10px;color:var(--muted);text-transform:uppercase}
+.season-round-tracking{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11px;color:#f5c542;text-transform:uppercase;letter-spacing:.04em}
+.season-tracking-dot{width:7px;height:7px;border-radius:50%;background:#f5c542;box-shadow:0 0 0 0 rgba(245,197,66,.55);animation:seasonTrackingPulse 1.8s ease-out infinite}
+@keyframes seasonTrackingPulse{0%{box-shadow:0 0 0 0 rgba(245,197,66,.55)}70%{box-shadow:0 0 0 6px rgba(245,197,66,0)}100%{box-shadow:0 0 0 0 rgba(245,197,66,0)}}
 
 
 /* =========================================================
@@ -4922,14 +4942,64 @@ a:focus-visible{
 #level3 .level-player-cell b{font-weight:800;color:#f8fafc}
 #level3 .level-team-badge{width:24px;height:24px;border-radius:50%;flex:0 0 auto}
 #level3 td.small{color:#93a5c9;font-size:11.5px;line-height:1.4;max-width:340px}
+/* Real rank (position in the already-sorted-by-expected-score list) and a
+   relative expected-score bar (width scaled against the real max in the
+   visible rows) - both derived purely from the same numbers already shown,
+   never invented, so the top of the real board reads at a glance. */
+#level3 .l3-rank-col{width:40px;text-align:center;padding-left:10px!important;padding-right:4px!important}
+#level3 .l3-rank-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:7px;font-size:11px;font-weight:900;font-family:var(--font-mono);color:#93a5c9}
+#level3 .l3-rank-top .l3-rank-badge{color:#0b1626}
+#level3 .l3-rank-1 .l3-rank-badge{background:linear-gradient(135deg,#ffe28a,#d4a017);box-shadow:0 0 14px rgba(212,160,23,.55)}
+#level3 .l3-rank-2 .l3-rank-badge{background:linear-gradient(135deg,#eef2f8,#aab7c9);box-shadow:0 0 12px rgba(170,183,201,.4)}
+#level3 .l3-rank-3 .l3-rank-badge{background:linear-gradient(135deg,#e3b58a,#b2764a);box-shadow:0 0 12px rgba(178,118,74,.4)}
+#level3 tr:has(.l3-rank-top) td{background:linear-gradient(90deg,rgba(56,189,248,.05),transparent 60%)}
+#level3 .l3-expected-cell{position:relative;display:inline-flex;align-items:center;padding:3px 10px 3px 0;min-width:58px}
+#level3 .l3-expected-bar{position:absolute;left:0;top:1px;bottom:1px;border-radius:6px;background:linear-gradient(90deg,rgba(56,189,248,.32),rgba(56,189,248,.08));z-index:0}
+#level3 .l3-expected-cell b{position:relative;z-index:1;padding-left:8px;color:#f8fafc}
 @media(max-width:920px){#level3 .l3-shell,#trade .l3-shell,#explorer .l3-shell{padding:12px}#level3 .l3-hero,#trade .l3-hero,#explorer .l3-hero{padding:18px 20px}}
 
 #bye .bye-round-grid{
  display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-template-columns:repeat(auto-fit,minmax(420px,620px));
+ justify-content:center;
  gap:18px;
  margin-top:19px;
 }
+
+/* Real trade-target advice, shown only when a bye round has a genuine
+   shortfall with zero internal bench cover - see tradeTargetSuggestions()
+   in renderBye(). Chips carry real ProjectionEngine-ranked names, never
+   invented ones. */
+#bye .bye-trade-advice{
+ margin-top:16px;
+ padding:14px 16px;
+ border-radius:16px;
+ border:1px solid rgba(251,113,133,.22);
+ background:rgba(251,113,133,.05);
+}
+#bye .bye-trade-advice h4{
+ margin:0 0 10px;
+ color:#fda4af;
+ font-size:10px;
+ font-weight:950;
+ letter-spacing:.1em;
+ text-transform:uppercase;
+}
+#bye .bye-trade-slot{margin-bottom:12px}
+#bye .bye-trade-slot:last-of-type{margin-bottom:0}
+#bye .bye-trade-slot>span{display:block;margin-bottom:7px;color:#e6edf6;font-size:12px;font-weight:800}
+#bye .bye-trade-targets{display:flex;flex-wrap:wrap;gap:7px}
+#bye .bye-trade-chip{
+ display:flex;flex-direction:column;gap:2px;
+ padding:7px 11px;border-radius:11px;
+ background:rgba(255,255,255,.05);
+ border:1px solid rgba(255,255,255,.08);
+}
+#bye .bye-trade-chip b{color:#fff;font-size:12.5px;font-weight:850}
+#bye .bye-trade-chip span{color:#93a5c9;font-size:10.5px;font-family:var(--font-mono)}
+#bye .bye-lockout-cue{margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);color:#fda4af;font-size:12px;font-weight:700;line-height:1.5}
+#bye .bye-lockout-cue b{color:#fff}
+#bye .bye-lockout-cue.is-passed{color:#93a5c9}
 
 #bye .bye-round-card{
  overflow:hidden;
@@ -6480,10 +6550,13 @@ function finalizeSeasonJournalEntries(){
  for(const entry of App.seasonJournal){
   if(entry.actualScore!=null)continue;
   if(entry.round>maxRound)continue;
-  // The round sitting at the current max is only proven done once either
-  // a later round shows up elsewhere (ruled out here, since round===maxRound
-  // by definition) or its own real fixtures are confirmed over by kickoff
-  // time - never by guessing a missing player's absence is a bye.
+  // Strictly less than maxRound always passes: a later round existing
+  // anywhere proves the pipeline has moved on, so round<maxRound's capture
+  // is done. The round sitting AT the current max is only proven done
+  // once its own real fixtures are confirmed over by kickoff time - never
+  // by guessing a missing player's absence is a bye. This also covers the
+  // season's real final round, where no later round will ever exist to
+  // prove it via the first signal alone.
   if(entry.round===maxRound&&!seasonJournalRoundFullyOver(entry.round))continue;
   const result=computeActualRoundScore(entry,scores);
   if(!result)continue;
@@ -7244,7 +7317,31 @@ const ProjectionEngine={
  teamMatchesFixture(p,match){const playerTeam=this.teamCode(p);const homeCode=String(match?.homeTeam||'').toUpperCase();const awayCode=String(match?.awayTeam||'').toUpperCase();return !!playerTeam&&(playerTeam===homeCode||playerTeam===awayCode)},
  opponent(p,game){const parts=String(game?.match||'').split(/\s+v\s+/i);const homeName=parts[0]||game?.homeTeam||'';const awayName=parts[1]||game?.awayTeam||'';const homeCode=String(game?.homeTeam||'').toUpperCase();const awayCode=String(game?.awayTeam||'').toUpperCase();const playerTeam=this.teamCode(p);if(playerTeam===homeCode)return awayName||'Opponent TBC';if(playerTeam===awayCode)return homeName||'Opponent TBC';return 'Opponent TBC'},
  fixtureForRound(p,round=App.round){return activeFixtureForPlayer(p,round)},
- nextFixtures(p,count=5){const current=Number(App.round||0);return this.allFixtures().filter(m=>this.fixtureRound(m)>=current&&this.teamMatchesFixture(p,m)).sort((a,b)=>this.fixtureRound(a)-this.fixtureRound(b)||this.fixtureTime(a)-this.fixtureTime(b)).slice(0,count)},
+ // Walks real calendar rounds one at a time (current..27, the same season
+ // length already used by setRound()/renderBye()) instead of filtering+
+ // slicing the flat fixture list. A team's bye round has no fixture row at
+ // all in fixtures.json, so the old filter-and-slice silently skipped past
+ // it and returned 5 *playing* rounds - "next 5" could quietly span 6+
+ // calendar rounds with the bye invisible. A round with a real fixture
+ // uses it as before; a round with no fixture that genuinely is the
+ // player's real bye (per p.bye/p.byes - the single real bye-round source,
+ // originating from fixtures.json's own byes map) gets a synthetic bye
+ // placeholder so nextFive() can score it a real, visible 0. A round with
+ // no fixture that is NOT a genuine bye is a real data gap, not a bye -
+ // it's skipped exactly as before, never guessed at.
+ nextFixtures(p,count=5){
+  const current=Number(App.round||0);
+  const all=this.allFixtures();
+  const team=this.teamCode(p);
+  const byeRounds=new Set((p?.bye||p?.byes||p?.byeRounds||[]).map(Number));
+  const out=[];
+  for(let round=current;round<=27&&out.length<count;round++){
+   const match=all.find(m=>this.fixtureRound(m)===round&&this.teamMatchesFixture(p,m));
+   if(match){out.push(match);continue}
+   if(byeRounds.has(round))out.push({round,homeTeam:team,awayTeam:'',venue:'',match:'',__bye:true});
+  }
+  return out;
+ },
  playerPosition(p){const ps=(typeof positions==='function'?positions(p):[]);const raw=ps[0]||(Array.isArray(p?.positions)?p.positions[0]:p?.position||p?.pos||p?.primaryPosition||p?.role||'');return String(raw||'').toUpperCase()},
  playerMinutes(p){return safeNum(p?.expectedMinutes??p?.projectedMinutes??p?.minutes??p?.avgMinutes??p?.minuteAvg??p?.mins)},
  playerDNA(p){
@@ -7378,7 +7475,7 @@ const ProjectionEngine={
    reasons.push(label);
   }
   reasons.push(home?'Home fixture':'Away fixture');
-  return {expected:total,source:matchup.source,empirical:matchup.source.startsWith('empirical')};
+  return {expected:total,source:matchup.source,empirical:matchup.source.startsWith('empirical'),samples:matchup.samples||0,rounds:matchup.rounds||0};
  },
  opponentModifier(p,fixture,reasons=[]){return this.positionalMatchupImpact(p,fixture,reasons).expected},
  weatherForFixture(fixture,reasons=[]){const matches=App.weather?.matches||App.weather?.games||[];const round=this.fixtureRound(fixture);const home=String(fixture?.homeTeam||'').toUpperCase(),away=String(fixture?.awayTeam||'').toUpperCase();const exact=(matches||[]).find(m=>Number(m?.round||0)===round&&String(m?.homeTeam||'').toUpperCase()===home&&String(m?.awayTeam||'').toUpperCase()===away);if(exact)return {match:exact,estimated:false};const fallback=(matches||[]).find(m=>String(m?.venue||'')&&String(m.venue)===String(fixture?.venue||''))||null;reasons.push('Weather estimated');return {match:fallback||fixture,estimated:true}},
@@ -7514,11 +7611,8 @@ const ProjectionEngine={
    gk=this.goalKickingImpact(p,fixture||{}),
    aging=this.agingCurveImpact(p);
   const minutesMod=this.roleModifier(p,reasons),
-   roleMod=0,
-   positional=this.positionalMatchupImpact(p,fixture||{},reasons),
-   statusMod=0,
-   gameEnvironment=0;
-  let expected=baseInfo.adjustedBase+minutesMod+roleMod+positional.expected+weather.expected+gk.expected+teamContext.expected+aging.expected+gameEnvironment+statusMod;
+   positional=this.positionalMatchupImpact(p,fixture||{},reasons);
+  let expected=baseInfo.adjustedBase+minutesMod+positional.expected+weather.expected+gk.expected+teamContext.expected+aging.expected;
   if(this.zeroStatus(status)){expected=0;reasons.push(status?.reason||status?.label||'Unavailable')}
   if(statusKey==='expected')uncertainty.push('Team list not final');
   if(weatherProfile.source==='estimated')uncertainty.push('Weather estimated');
@@ -7542,8 +7636,8 @@ const ProjectionEngine={
    trendState:trend,
    weightsUsed:baseInfo.weightsUsed,
    volatility,
-   modifiers:{minutes:minutesMod,role:roleMod,opponent:positional.expected,positionalMatchup:positional.expected,weather:weather.expected,status:statusMod,goalKicking:gk.expected,teammateContext:teamContext.expected,teammateSynergy:teamContext.expected,aging:aging.expected,gameEnvironment},
-   positionalMatchup:{expected:positional.expected,source:positional.source,empirical:positional.empirical},
+   modifiers:{minutes:minutesMod,opponent:positional.expected,positionalMatchup:positional.expected,weather:weather.expected,goalKicking:gk.expected,teammateContext:teamContext.expected,teammateSynergy:teamContext.expected,aging:aging.expected},
+   positionalMatchup:{expected:positional.expected,source:positional.source,empirical:positional.empirical,samples:positional.samples,rounds:positional.rounds},
    teammateSynergy:{expected:teamContext.expected,hub:teamContext.hub||null,hubOut:!!teamContext.hubOut},
    agingCurve:{expected:aging.expected,active:false},
    outliers:{high:outliers.high,low:outliers.low,ignored:outliers.ignored,capped:outliers.capped},
@@ -7588,7 +7682,7 @@ const ProjectionEngine={
   if(!fixtures.length){
    result={available:false,message:'No fixture data available',games:[],avg:0,avgExBye:0,sos:null};
   }else{
-   const games=fixtures.map(m=>{const pr=this.projectGame(p,m);return {round:pr.round,opponent:pr.opponent,kickoff:m.kickoffLocal||m.kickoff||m.date||m.startTime||'',score:pr.expected,bye:this.statusKey(pr.status)==='bye',matchup:pr.breakdown?.positionalMatchup||null,projection:pr}});
+   const games=fixtures.map(m=>{const pr=this.projectGame(p,m);const isBye=this.statusKey(pr.status)==='bye';return {round:pr.round,opponent:isBye?'Bye':pr.opponent,kickoff:isBye?'':(m.kickoffLocal||m.kickoff||m.date||m.startTime||''),score:pr.expected,bye:isBye,matchup:pr.breakdown?.positionalMatchup||null,projection:pr}});
    const avg=Math.round(this.average(games.map(g=>g.score)));
    const nonBye=games.filter(g=>!g.bye);
    const matchupGames=nonBye.filter(g=>g.matchup&&g.matchup.source!=='none');
@@ -7601,6 +7695,25 @@ const ProjectionEngine={
  }
 };
 function projectionBoxHtml(p){const pr=ProjectionEngine.project(p),next=ProjectionEngine.nextFive(p);return `<div class="projection-box"><span>Projected <b>${pr.expected}</b></span><span>Last Game <b>${pr.lastGame||'-'}</b></span><span>Last 3 Ave <b>${pr.last3Avg||'-'}</b></span><span>Last 5 Ave <b>${pr.last5Avg||'-'}</b></span><span>Season Ave <b>${pr.seasonAvg||'-'}</b></span><span>Next 5 Avg <b>${next.available?next.avg:'-'}</b></span><span>Next 5 Ex Bye <b>${next.available?next.avgExBye:'-'}</b></span></div>`}
+// Compact "what does this player's next few rounds actually look like"
+// strip for Trade Lab/Trade Radar/Trending Trade Targets - reuses the
+// exact same real ProjectionEngine.nextFive() data already shown on every
+// player card's Next 5 panel, so a trade target can never show numbers
+// that disagree with what the rest of the app says about that player. A
+// real bye in the window (now genuinely present in nextFive(), see the
+// fix above) renders honestly as BYE, never hidden or guessed.
+function next5SparkHtml(p){
+ const next=ProjectionEngine.nextFive(p);
+ if(!next.available)return `<div class="n5-spark-empty">${esc(next.message||'No fixture data available')}</div>`;
+ const max=Math.max(1,...next.games.map(g=>g.bye?0:(g.score||0)));
+ const cells=next.games.map(g=>{
+  const pct=g.bye?6:Math.max(8,Math.round((g.score||0)/max*100));
+  const title=g.bye?`Round ${g.round} - Bye`:`Round ${g.round} vs ${g.opponent||'Opponent TBC'}`;
+  return `<span class="n5-cell${g.bye?' n5-bye':''}" title="${esc(title)}"><span class="n5-bar" style="height:${pct}%"></span><b>${g.bye?'BYE':g.score}</b><small>R${esc(g.round)}</small></span>`;
+ }).join('');
+ const total=next.games.reduce((s,g)=>s+(g.score||0),0);
+ return `<div class="n5-spark"><div class="n5-spark-cells">${cells}</div><div class="n5-spark-total">Next ${next.games.length}: <b>${total}</b> pts total${next.sosLabel?` · ${esc(next.sosLabel)}`:''}</div></div>`;
+}
 function nextFiveProjectionPanelHtml(p){const next=ProjectionEngine.nextFive(p);if(!next.available)return `<div class="next5-panel"><h4>Next 5 projections</h4><div class="next5-panel-empty">${esc(next.message)}</div></div>`;const sosRow=next.sosLabel?`<div class="next5-panel-row"><span>SoS</span><span class="next5-panel-meta">Strength of schedule</span><b>${esc(next.sosLabel)}</b></div>`:'';return `<div class="next5-panel"><h4>Next 5 projections</h4>${next.games.map(g=>{const opponent=g.opponent&&g.opponent!=='Opponent TBC'?`v ${g.opponent}`:'Opponent TBC';return `<div class="next5-panel-row"><span>R${esc(g.round)}</span><span class="next5-panel-meta">${esc(opponent)}</span><b>${esc(g.score)}</b></div>`}).join('')}<div class="next5-panel-row"><span>Avg</span><span class="next5-panel-meta">Next 5 / excluding bye</span><b>${esc(next.avg)} / ${esc(next.avgExBye)}</b></div>${sosRow}</div>`}
 function roundProj(p){
  if(!p)return {floor:0,expected:0,ceiling:0,raw:0};
@@ -8484,6 +8597,7 @@ function tradeRadarCardHtml(weak){
    <span class="trade-radar-label">Trade out</span>
    <b>${esc(weak.player.name)}</b>
    <span class="trade-radar-meta">${esc(positionText(weak.player))} · next 5 avg ${Math.round(weak.outlookAvg)} vs season ${Math.round(weak.seasonAvg)}${weak.next5.sosLabel?' · '+esc(weak.next5.sosLabel):''}</span>
+   ${next5SparkHtml(weak.player)}
   </div>
   <div class="trade-radar-arrow">&#8594;</div>
   <div class="trade-radar-side">
@@ -8491,6 +8605,7 @@ function tradeRadarCardHtml(weak){
    <b>${esc(replacement.player.name)}</b>
    <span class="trade-radar-meta">this round ${esc(inThisRound)} · next 5 avg ${Math.round(replacement.outlookAvg)}${replacement.next5.sosLabel?' · '+esc(replacement.next5.sosLabel):''}</span>
    ${inRisk?`<span class="trade-radar-risk">${inRisk}</span>`:''}
+   ${next5SparkHtml(replacement.player)}
   </div>
   <div class="trade-radar-impact">
    <span class="trade-radar-upgrade">+${upgrade} pts/game (next 5)</span>
@@ -8543,6 +8658,7 @@ function formRadarTradeTargetsHtml(){
     <span class="l3-form-meta">${esc(positionText(o.p))} · ${esc(o.p.team||'')} · ${money(o.p.price)}</span>
     <span class="l3-form-delta up">+${Math.round(o.delta)} last 3 vs season</span>
     ${risk}
+    ${next5SparkHtml(o.p)}
    </div>
    <button type="button" onclick="prefillTradeIn('${window.jsq(o.p.name)}')">Load into Trade Lab</button>
   </div>`;
@@ -9084,6 +9200,10 @@ function scoreTrade(){const out=getPlayer($('tradeOut').value),inn=getPlayer($('
    <tr><td>Cash</td><td>${cash>=0?'+':''}${money(cash)}</td></tr>
    <tr><td>Availability impact R${App.round}</td><td>${bye>=0?'+':''}${bye}</td></tr>
   </tbody></table>
+  <div class="trade-verdict-outlook">
+   <div class="trade-verdict-outlook-side"><span class="trade-radar-label">Trade out - ${esc(out.name)}</span>${next5SparkHtml(out)}</div>
+   <div class="trade-verdict-outlook-side"><span class="trade-radar-label">Trade in - ${esc(inn.name)}</span>${next5SparkHtml(inn)}</div>
+  </div>
  </div>`;
  animateGauge($('tradeVerdictGauge'),score,score);
 }
@@ -9551,10 +9671,61 @@ function statusDetailHtml(p,round=App.round){
   if(inj&&!lines.includes(inj))lines.push(inj);
   return lines.length?`<span class="small">${esc(lines.join(' | '))}</span>`:'';
 }
+// Real lock-in timing for a bye-round shortfall: the earliest real kickoff
+// of that round from fixtures.json, which is the real moment trading for
+// that round becomes impossible for the first-playing team. Grounded in
+// the same fixtures data and flattenFixtures()/fixtureRoundValue()/
+// fixtureTimeValue() helpers the rest of the app already uses - never a
+// guessed or hardcoded date.
+function earliestKickoffForRound(round){
+ const fixtures=typeof flattenFixtures==='function'?flattenFixtures(App.fixtures||[]):[];
+ const times=fixtures
+  .filter(m=>fixtureRoundValue(m)===Number(round))
+  .map(fixtureTimeValue)
+  .filter(Number.isFinite);
+ return times.length?Math.min(...times):null;
+}
+function byeLockoutCueHtml(round){
+ const ts=earliestKickoffForRound(round);
+ if(!Number.isFinite(ts))return '';
+ const now=Date.now();
+ const label=playerCardKickoffLabel({kickoffLocal:new Date(ts).toISOString()});
+ if(ts<=now)return `<p class="bye-lockout-cue is-passed">First Round ${esc(round)} kickoff (${esc(label)}) has already passed - check live team lists before trading.</p>`;
+ const days=Math.round((ts-now)/86400000);
+ const dayLabel=days<=0?'today':`${days} day${days===1?'':'s'} away`;
+ return `<p class="bye-lockout-cue">Trade before the first Round ${esc(round)} kickoff: <b>${esc(label)}</b> (${esc(dayLabel)}).</p>`;
+}
+// Real trade-target suggestions when a slot has zero internal bench cover:
+// scans every real player this app knows about (not just the user's own
+// roster), excludes anyone already owned, requires a real confirmed-available
+// status for that exact round, and ranks by the app's own real
+// ProjectionEngine output for that round - never an invented name or score.
+function tradeTargetSuggestions(slot,round,ownedNames,limit=3){
+ const owned=new Set(ownedNames);
+ return App.players
+  .filter(pl=>pl?.name&&!owned.has(pl.name)&&eligible(pl,slot))
+  .map(pl=>{
+   const st=availabilityStatus(pl,round);
+   if(!st?.available)return null;
+   const pr=ProjectionEngine.project(pl,round);
+   if(!pr||!Number.isFinite(pr.expected))return null;
+   return {name:pl.name,team:String(pl.team||pl.club||'').trim(),expected:pr.expected};
+  })
+  .filter(Boolean)
+  .sort((a,b)=>b.expected-a.expected)
+  .slice(0,limit);
+}
+function tradeTargetChipsHtml(targets){
+ if(!targets.length)return '';
+ return `<div class="bye-trade-targets">
+  ${targets.map(t=>`<span class="bye-trade-chip"><b>${esc(t.name)}</b><span>${esc(t.team)} &middot; proj ${esc(t.expected)}</span></span>`).join('')}
+ </div>`;
+}
 function renderBye(){
  const tp=teamPlayers();
  const currentRound=Number(App.round||1);
  const rounds=Array.from({length:27-currentRound+1},(_,i)=>currentRound+i);
+ const ownedNames=tp.map(p=>p.name);
 
  const classify=(st)=>{
   const key=String(st?.key||'').toLowerCase().replace(/[\s-]+/g,'_');
@@ -9666,6 +9837,7 @@ function renderBye(){
     <span>Squad rules</span>
     <b>18 normal</b>
     <b>13 major bye</b>
+    <b>${esc(rounds.length)} round${rounds.length===1?'':'s'} left</b>
    </div>
   </header>
 
@@ -9722,6 +9894,7 @@ function renderBye(){
     let detail='';
     let starterCover=null;
     let reserveCover=null;
+    let tradeAdviceHtml='';
 
     if(major){
      covered=Math.min(target,playable.length);
@@ -9733,6 +9906,15 @@ function renderBye(){
      action=shortfall>0
       ? `Add ${shortfall} playable player${shortfall===1?'':'s'} before this round.`
       : 'Major bye target covered.';
+
+     if(shortfall>0){
+      const targets=tradeTargetSuggestions({accept:['ANY']},r,ownedNames,4);
+      tradeAdviceHtml=`<div class="bye-trade-advice">
+       <h4>Real trade targets (any position)</h4>
+       ${tradeTargetChipsHtml(targets)}
+       ${byeLockoutCueHtml(r)}
+      </div>`;
+     }
     }else{
      const legal=legalStarterCover(playable);
 
@@ -9765,6 +9947,32 @@ function renderBye(){
      action=shortfall>0
       ? `${legal.missing.length?`Cover ${missingText}`:''}${legal.missing.length&&reserveShort?' and ':''}${reserveShort?`add ${reserveShort} reserve cover`:''}.`
       : 'Legal 18-player squad covered.';
+
+     if(shortfall>0){
+      const uniqueMissing=[...new Map(legal.missing.map(slot=>[slot.short,slot])).values()];
+      const slotSections=uniqueMissing.map(slot=>{
+       const targets=tradeTargetSuggestions(slot,r,ownedNames,3);
+       return `<div class="bye-trade-slot">
+        <span>No internal cover at ${esc(slot.short)}</span>
+        ${tradeTargetChipsHtml(targets)}
+       </div>`;
+      }).join('');
+      let reserveSection='';
+      if(reserveShort>0){
+       const targets=tradeTargetSuggestions({accept:['ANY']},r,ownedNames,3);
+       reserveSection=`<div class="bye-trade-slot">
+        <span>${esc(reserveShort)} reserve slot${reserveShort===1?'':'s'} short</span>
+        ${tradeTargetChipsHtml(targets)}
+       </div>`;
+      }
+      if(slotSections||reserveSection){
+       tradeAdviceHtml=`<div class="bye-trade-advice">
+        <h4>Real trade targets</h4>
+        ${slotSections}${reserveSection}
+        ${byeLockoutCueHtml(r)}
+       </div>`;
+      }
+     }
     }
 
     const danger=shortfall>0;
@@ -9839,6 +10047,8 @@ function renderBye(){
        'risk'
       )}
      </div>
+
+     ${tradeAdviceHtml}
 
      <footer class="bye-action ${danger?'is-danger':'is-covered'}">
       <div class="bye-action-mark">${danger?'!':'OK'}</div>
@@ -10005,7 +10215,16 @@ function renderLevel3(){
      </div>
     </div>
    </div>
-   <div class="l3-table-card"><div class="tbl-scroll"><table><thead><tr><th>Player</th><th>Pos</th><th>Team</th><th>Floor</th><th>Expected</th><th>Ceiling</th><th>Risk</th><th>Status</th><th>Why</th></tr></thead><tbody>${rows.map(row => { const p = row.p, pr = row.pr; return `<tr><td><span class="level-player-cell">${teamIconHtml(p,'level-team-badge')}<b class="player-name-link" role="button" tabindex="0" onpointerdown="event.preventDefault();event.stopPropagation();event.stopImmediatePropagation()" onclick="event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();openPlayerCard('${window.jsq(p.name)}')">${esc(p.name)}</b></span></td><td>${esc(positionText(p))}</td><td>${esc(p.team||'')}</td><td>${pr.floor}</td><td><b>${pr.expected}</b></td><td>${pr.ceiling}</td><td>${projectionRiskPill(pr)}</td><td>${statusPill(p)}</td><td class="small">${(pr.reasons||[]).slice(0,2).map(esc).join(' | ')}</td></tr>`; }).join('')}</tbody></table></div></div>
+   <div class="l3-table-card"><div class="tbl-scroll"><table><thead><tr><th class="l3-rank-col">#</th><th>Player</th><th>Pos</th><th>Team</th><th>Floor</th><th>Expected</th><th>Ceiling</th><th>Risk</th><th>Status</th><th>Why</th></tr></thead><tbody>${(() => {
+     const maxExpected = rows.length ? Math.max(...rows.map(row => row.pr.expected || 0)) : 0;
+     return rows.map((row, i) => {
+      const p = row.p, pr = row.pr;
+      const rank = i + 1;
+      const rankCls = rank <= 3 ? ` l3-rank-top l3-rank-${rank}` : '';
+      const barPct = maxExpected > 0 ? Math.max(4, Math.round((pr.expected || 0) / maxExpected * 100)) : 0;
+      return `<tr><td class="l3-rank-col${rankCls}"><span class="l3-rank-badge">${rank}</span></td><td><span class="level-player-cell">${teamIconHtml(p,'level-team-badge')}<b class="player-name-link" role="button" tabindex="0" onpointerdown="event.preventDefault();event.stopPropagation();event.stopImmediatePropagation()" onclick="event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();openPlayerCard('${window.jsq(p.name)}')">${esc(p.name)}</b></span></td><td>${esc(positionText(p))}</td><td>${esc(p.team||'')}</td><td>${pr.floor}</td><td><span class="l3-expected-cell"><span class="l3-expected-bar" style="width:${barPct}%"></span><b>${pr.expected}</b></span></td><td>${pr.ceiling}</td><td>${projectionRiskPill(pr)}</td><td>${statusPill(p)}</td><td class="small">${(pr.reasons||[]).slice(0,2).map(esc).join(' | ')}</td></tr>`;
+     }).join('');
+    })()}</tbody></table></div></div>
    ${renderProjectionAccuracy()}
    ${formRadarCardHtml()}
   </div>`;
@@ -10164,7 +10383,17 @@ function renderSeason(){
   const chartCard=totalScored>=2
    ?`<div class="season-chart-card"><h3>Real Score By Round</h3>${seasonChartSvg(scored)}</div>`
    :(totalScored===1?`<div class="season-chart-card"><h3>Real Score By Round</h3><p class="small" style="color:var(--muted)">R${esc(scored[0].round)}: ${esc(scored[0].actualScore)} pts. The chart appears once a second round is scored.</p></div>`:'');
-  const roundsList=[...journal].reverse().map(e=>`<div class="season-round-row"><span>R${esc(e.round)}</span><span class="season-round-meta">${e.captain?'C: '+esc(e.captain):''}</span>${Number.isFinite(e.actualScore)?`<span class="season-round-score">${e.actualScore} pts</span>`:'<span class="season-round-pending">Pending</span>'}</div>`).join('');
+  const maxScored=totalScored?Math.max(...scored.map(e=>e.actualScore)):0;
+  const roundsList=[...journal].reverse().map(e=>{
+   const isScored=Number.isFinite(e.actualScore);
+   const isBest=isScored&&best&&e.round===best.round&&e.actualScore===best.actualScore;
+   const barPct=isScored&&maxScored>0?Math.max(4,Math.round(e.actualScore/maxScored*100)):0;
+   const meta=[e.captain?'C: '+esc(e.captain):'',Number.isFinite(e.teamValue)&&e.teamValue>0?money(e.teamValue):''].filter(Boolean).join(' &middot; ');
+   const scoreCell=isScored
+    ?`<span class="season-score-cell"><span class="season-score-bar" style="width:${barPct}%"></span><b>${e.actualScore}</b><span class="season-score-unit">pts</span></span>`
+    :`<span class="season-round-tracking"><span class="season-tracking-dot"></span>Tracking</span>`;
+   return `<div class="season-round-row${isBest?' season-round-best':''}"><span class="season-round-label">R${esc(e.round)}${isBest?'<span class="season-best-badge">Best</span>':''}</span><span class="season-round-meta">${meta}</span>${scoreCell}</div>`;
+  }).join('');
   const roundsCard=`<div class="season-rounds-card"><h3>Round By Round</h3>${roundsList}</div>`;
   body=`${statsRow}${chartCard}${roundsCard}`;
  }
@@ -10264,13 +10493,23 @@ function updateExplorer(){
     ? '<p class="small explorer-default-heading">Top 40 by expected score this round - search or filter above to narrow it down.</p>'
     : '';
 
-  box.innerHTML = heading + (res.map(row => {
+  // Real relative-value bar: every row here is already sorted by its own
+  // real projected expected score, so the bar width is just that same
+  // number expressed relative to the highest one currently on screen -
+  // nothing invented, nothing re-derived. Math.max(1,...) only guards the
+  // all-zero case (e.g. a bye-heavy filter) from dividing by zero.
+  const maxExplorerExpected = Math.max(1, ...res.map(row => row.pr.expected || 0));
+
+  box.innerHTML = heading + (res.map((row, i) => {
     const p = row.p;
     const pr = row.pr;
+    const rank = i + 1;
+    const rankCls = rank <= 3 ? ` explorer-rank-top explorer-rank-${rank}` : '';
+    const barPct = Math.max(4, Math.round((pr.expected || 0) / maxExplorerExpected * 100));
     const weather = weatherLine(p);
     const detail = typeof statusDetailHtml === 'function' ? statusDetailHtml(p) : '';
     const gkNote = (pr.reasons || []).find(r => /kick/i.test(r)) || 'No goal-kicking boost';
-    return `<div class="result"><span class="explorer-player-line">${teamIconHtml(p,'explorer-team-badge')}<b class="player-name-link" role="button" tabindex="0" onpointerdown="event.preventDefault();event.stopPropagation();event.stopImmediatePropagation()" onclick="event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();openPlayerCard('${window.jsq(p.name)}')">${esc(p.name)}</b> ${statusPill(p)} <span class="small">${esc(positionText(p))} - ${esc(p.team||'')}</span></span><br>Price: ${money(p.price)} | Avg: ${safeNum(p.avg||p.average)} | BE: ${p.be??p.breakEven??'N/A'}<br>Floor ${pr.floor} / <b>Expected ${pr.expected}</b> / Ceiling ${pr.ceiling}<br>${weather?`<span class="small">${weather}</span><br>`:''}${detail?detail+'<br>':''}<span class="small">${esc(gkNote)}</span></div>`;
+    return `<div class="result explorer-result${rankCls}"><div class="explorer-rank-col"><span class="explorer-rank-badge">${rank}</span></div><div class="explorer-result-body"><span class="explorer-player-line">${teamIconHtml(p,'explorer-team-badge')}<b class="player-name-link" role="button" tabindex="0" onpointerdown="event.preventDefault();event.stopPropagation();event.stopImmediatePropagation()" onclick="event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();openPlayerCard('${window.jsq(p.name)}')">${esc(p.name)}</b> ${statusPill(p)} <span class="small">${esc(positionText(p))} - ${esc(p.team||'')}</span></span><br>Price: ${money(p.price)} | Avg: ${safeNum(p.avg||p.average)} | BE: ${p.be??p.breakEven??'N/A'}<br>Floor ${pr.floor} / <span class="explorer-expected-cell"><span class="explorer-expected-bar" style="width:${barPct}%"></span><b>Expected ${pr.expected}</b></span> / Ceiling ${pr.ceiling}<br>${weather?`<span class="small">${weather}</span><br>`:''}${detail?detail+'<br>':''}<span class="small">${esc(gkNote)}</span></div></div>`;
   }).join('') || '<div class="wr-empty"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><div class="wr-empty-title">No matches</div><div class="wr-empty-sub">Try a different name, or clear the filter above to see the real top 40.</div></div>');
 }
 
