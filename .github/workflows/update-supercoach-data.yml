@@ -85,12 +85,25 @@ jobs:
       # capture steps above - a full Chromium install on every 2-hourly
       # skip-run would be pure waste for a step that only ever fires once
       # per round anyway.
+      #
+      # continue-on-error: this is the only step in the whole job needing a
+      # full browser launch - the most fragile link in the chain (npm ci,
+      # Chromium install, the headless capture itself). Without this, a
+      # transient failure here would halt the job before the final commit
+      # step ever runs, discarding this run's already-real, already-good
+      # price/BE update, positional history and player-score captures too -
+      # not just the projection, which is the only part this step actually
+      # risks. Never swallows a real app error from capture-projections.mjs
+      # itself (it still throws on pageErrors/missing data); this only stops
+      # that failure from taking the rest of the run down with it.
       - name: Install dependencies for projection capture
         if: steps.run_updater.outputs.proceeded == 'true'
+        continue-on-error: true
         run: npm ci
 
       - name: Install Chromium for projection capture
         if: steps.run_updater.outputs.proceeded == 'true'
+        continue-on-error: true
         run: npx playwright install --with-deps chromium
 
       # Captures the live ProjectionEngine's real output for the round via
@@ -100,6 +113,7 @@ jobs:
       # the one that counts as "what we predicted".
       - name: Capture round projections
         if: steps.run_updater.outputs.proceeded == 'true'
+        continue-on-error: true
         run: node scripts/capture-projections.mjs
 
       # Real "how right were we" record - compares whatever rounds now have
@@ -109,10 +123,15 @@ jobs:
       # can be trusted.
       - name: Build projection accuracy
         if: steps.run_updater.outputs.proceeded == 'true'
+        continue-on-error: true
         run: node scripts/build-projection-accuracy.mjs
 
+      # if: always() (plus the real proceeded gate) - so a continue-on-error
+      # failure above still commits whatever this run DID really produce
+      # (price/BE update, positional history, player scores) instead of
+      # losing it all to an unrelated late-stage projection-capture hiccup.
       - name: Commit updated players.json
-        if: steps.run_updater.outputs.proceeded == 'true'
+        if: always() && steps.run_updater.outputs.proceeded == 'true'
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
