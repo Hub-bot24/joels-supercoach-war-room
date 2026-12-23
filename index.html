@@ -9335,6 +9335,19 @@ window.openPlayerCard = function(name){
   const injuryDetailsHtml=playerCardInjuryDetailsHtml(p,st,truth);
   const injurySummaryHtml=playerCardInjurySummaryHtml(p,st,truth);
 
+  // The C/VC badge on the formation card only ever shows its real reasoning
+  // via a hover title attribute, which a touch screen can never trigger -
+  // so the same already-computed captainVicePicks() verdict is surfaced
+  // here too, as a tappable card section, reusing the exact tooltip text
+  // rather than computing anything new. Renders for nobody but the real
+  // current captain/vice pick.
+  const captainPicksForCard=captainVicePicks(teamRenderState());
+  const isCaptainPick=captainPicksForCard.captain?.name===p.name;
+  const isVicePickCard=!isCaptainPick&&captainPicksForCard.vice?.name===p.name;
+  const captainAdvisorHtml=(isCaptainPick||isVicePickCard)
+    ?`<div style="margin-top:12px;border-radius:16px;background:rgba(124,255,56,.14);box-shadow:inset 0 0 0 1px rgba(124,255,56,.4);padding:10px 13px;color:#e5edf8;font-weight:750;font-size:13px;line-height:1.35"><b style="color:#7cff38">${isCaptainPick?"Your Captain pick":"Your Vice-Captain pick"}</b> — ${esc(isCaptainPick?captainPicksForCard.captain.tooltip:captainPicksForCard.vice.tooltip)}</div>`
+    :"";
+
   const tradeButton = fieldSlot
     ? `<button type="button" onclick="window.closePlayerCard();teamActionTradeOut('${window.jsq(fieldSlot)}')">Trade</button>`
     : inMyTeam
@@ -9400,6 +9413,7 @@ window.openPlayerCard = function(name){
           ${stat("Season", pr.seasonAvg || avg || "-")}
         </div>
         ${injurySummaryHtml}
+        ${captainAdvisorHtml}
 
         ${wrRangeBarHtml(pr)}
         ${playerFormSparklineHtml(p)}
