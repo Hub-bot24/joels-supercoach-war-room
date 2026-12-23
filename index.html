@@ -85,7 +85,7 @@
   #level3 .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
   #level3 .tbl-scroll table{min-width:600px;margin:0}
   #level3 .tbl-scroll th,#level3 .tbl-scroll td{white-space:nowrap}
-  #level3 .tbl-scroll td.small{white-space:normal;max-width:200px}
+  #level3 .tbl-scroll td.small{white-space:normal;max-width:200px;min-width:170px}
   #bye table,#bye thead,#bye tbody,#bye tr,#bye th,#bye td{display:block}
   #bye thead{position:absolute;left:-9999px;top:-9999px}
   #bye tr{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:8px 12px;background:linear-gradient(180deg,rgba(15,26,43,.96),rgba(7,14,26,.96))}
@@ -6667,7 +6667,12 @@ async function boot(){
  // App.round's hardcoded fallback default).
  const hadStoredRoundForSeasonJournal=Boolean(localStorage.getItem('sc_round'));
  const previousRoundForSeasonJournal=App.round;
- await loadDualPositionsCore();await loadFormHistory();
+ // Neither depends on the other's result (loadFormHistory only reads
+ // App.fixtures, already loaded above; loadDualPositionsCore writes to
+ // its own App.dualPositions key) - these were a needless sequential
+ // await chain, each paying its own round trip before the other could
+ // even start. Same reasoning as the Promise.all above.
+ await Promise.all([loadDualPositionsCore(),loadFormHistory()]);
  const localTeam=safeJsonParse(safeLocalGet('sc_myTeam','null'),null);let names=Array.isArray(localTeam)&&localTeam.length?localTeam:(teamJson?.players||teamJson?.team||[]);if(!Array.isArray(names))names=[];
  names = names.map(x => typeof x === 'string' ? x.trim() : (x?.name || x?.player || '')).filter(Boolean);
  const resolvedNames = names.map(n=>resolvePlayerName(n)).filter(Boolean);
