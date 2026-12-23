@@ -6444,6 +6444,29 @@ function captureSeasonJournalSnapshotIfNeeded(previousRound){
  return true;
 }
 
+// A round's real fixture kickoff times are the only other proof (besides
+// a later round appearing in captured data - see seasonJournalMaxCapturedRound)
+// that it's genuinely finished, not just "not captured yet". This matters
+// for the season's actual FINAL round: no later round will ever appear in
+// the captured dataset for it, so without this, the last round's Season
+// Journey entries could never finalize at all under the "later round
+// appeared" rule alone. Reuses the exact same "kickoff + buffer" signal
+// inferCurrentRound() already relies on elsewhere (10h after kickoff - a
+// real NRL match is long over within a few hours, so this is a
+// comfortably conservative margin) rather than inventing a second,
+// competing notion of "is this round over" (Golden Rule 1). Returns false
+// (never guesses) if there's no real fixture data for that round at all.
+function seasonJournalRoundFullyOver(round){
+ const times=flattenFixtures(App.fixtures||[])
+  .filter(m=>fixtureRoundValue(m)===round)
+  .map(m=>fixtureTimeValue(m))
+  .filter(Number.isFinite);
+ if(!times.length)return false;
+ const buffer=10*60*60*1000;
+ const now=Date.now();
+ return times.every(t=>t+buffer<now);
+}
+
 // Called after syncCurrentRound() (and after loadFormHistory()) so any
 // journal entry whose round has real data available now gets its
 // honest final score filled in - idempotent, never rescoring an entry
@@ -6457,6 +6480,11 @@ function finalizeSeasonJournalEntries(){
  for(const entry of App.seasonJournal){
   if(entry.actualScore!=null)continue;
   if(entry.round>maxRound)continue;
+  // The round sitting at the current max is only proven done once either
+  // a later round shows up elsewhere (ruled out here, since round===maxRound
+  // by definition) or its own real fixtures are confirmed over by kickoff
+  // time - never by guessing a missing player's absence is a bye.
+  if(entry.round===maxRound&&!seasonJournalRoundFullyOver(entry.round))continue;
   const result=computeActualRoundScore(entry,scores);
   if(!result)continue;
   entry.actualScore=result.total;

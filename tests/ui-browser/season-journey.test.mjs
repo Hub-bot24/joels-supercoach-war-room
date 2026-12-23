@@ -262,8 +262,90 @@ test("boot() genuinely captures a Season Journey snapshot for the round that jus
     if (result.round > setup.oldRound) {
       const entry = result.journal.find(e => e.round === setup.oldRound);
       assert.ok(entry, `expected a real Season Journey snapshot for R${setup.oldRound} once the real round advanced to R${result.round}`);
-      assert.equal(entry.actualScore, null, "a just-captured snapshot must start pending, never a guessed score");
+      // Whether it's still pending or already finalized depends on real
+      // fixture kickoff times (seasonJournalRoundFullyOver), never on a
+      // fixed expectation - a round whose own real fixtures are already
+      // confirmed over (e.g. this suite running long after the real
+      // season's final round) is correctly finalized immediately with
+      // its real outcome, not held pending forever.
+      const provenOver = await page.evaluate(r => seasonJournalRoundFullyOver(r), setup.oldRound);
+      if (provenOver) {
+        assert.notEqual(entry.actualScore, undefined, `R${setup.oldRound}'s real fixtures are confirmed over, so it should have a real finalized score, not be left undefined`);
+      } else {
+        assert.equal(entry.actualScore, null, "a just-captured snapshot for a round not yet proven over must start pending, never a guessed score");
+      }
     }
+  } finally {
+    await close();
+  }
+});
+
+test("seasonJournalRoundFullyOver proves a round is done from real fixture kickoff times, and never guesses when there's no real fixture data", async () => {
+  const { page, pageErrors, close } = await openApp();
+
+  try {
+    const result = await page.evaluate(() => {
+      // Round 1 is real, and every one of its real kickoffs is months in
+      // the past relative to this app's real current round - genuinely over.
+      const round1Over = seasonJournalRoundFullyOver(1);
+      // Round 9999 has no real fixture entries anywhere - there is no way
+      // to prove it's over, so this must say so honestly, never guess true.
+      const madeUpRoundOver = seasonJournalRoundFullyOver(9999);
+      return { round1Over, madeUpRoundOver };
+    });
+
+    assert.deepEqual(pageErrors, []);
+    assert.equal(result.round1Over, true, "a real round whose fixtures kicked off long ago must be provably over");
+    assert.equal(result.madeUpRoundOver, false, "a round with no real fixture data must never be assumed over");
+  } finally {
+    await close();
+  }
+});
+
+test("finalizeSeasonJournalEntries finalizes the season's actual final round once its real fixtures are over, even though no later round will ever exist", async () => {
+  const { page, pageErrors, close } = await openApp();
+
+  try {
+    const result = await page.evaluate(() => {
+      // Round 27 is this app's real season-final round (see fixtures.json).
+      // Simulate it being the max round seen anywhere in captured scores -
+      // exactly the state that, under the "a later round must appear"
+      // rule alone, would stall forever for the real final round.
+      App.formHistory = { players: { "Player A": { 26: 55, 27: 70 } } };
+      App.seasonJournal = [
+        { round: 27, lineup: { HFB1: "Player A" }, captain: "Player A", vice: null, actualScore: null, scoredAt: null }
+      ];
+      const changed = finalizeSeasonJournalEntries();
+      return { changed, entry: App.seasonJournal[0] };
+    });
+
+    assert.deepEqual(pageErrors, []);
+    assert.equal(result.changed, true, "expected the real final round to finalize, proven by its own real fixture kickoff times");
+    // base 70, captain (Player A, real score 70>0) doubles: +70 = 140
+    assert.equal(result.entry.actualScore, 140);
+  } finally {
+    await close();
+  }
+});
+
+test("finalizeSeasonJournalEntries leaves the current max round pending when its real fixtures haven't happened yet (and there's no later round to prove it done either)", async () => {
+  const { page, pageErrors, close } = await openApp();
+
+  try {
+    const result = await page.evaluate(() => {
+      // Round 9999 has no real fixture data at all - can't be proven over,
+      // and (being the only round present) no later round appears either.
+      App.formHistory = { players: { "Player A": { 9999: 70 } } };
+      App.seasonJournal = [
+        { round: 9999, lineup: { HFB1: "Player A" }, captain: "Player A", vice: null, actualScore: null, scoredAt: null }
+      ];
+      const changed = finalizeSeasonJournalEntries();
+      return { changed, entry: App.seasonJournal[0] };
+    });
+
+    assert.deepEqual(pageErrors, []);
+    assert.equal(result.changed, false, "a round that can't be proven over by either signal must stay honestly pending");
+    assert.equal(result.entry.actualScore, null);
   } finally {
     await close();
   }
