@@ -18,7 +18,21 @@ test("team total doubles the real captain's score and reserve substitutions resp
     const result = await page.evaluate(() => {
       const state = teamRenderState();
       const picks = captainVicePicks(state);
-      const plainSum = state.fieldSlots.reduce((s, { player }) => s + roundProj(player).expected, 0);
+      const subs = autoEmergencySubstitutes(state);
+
+      // Real substitution rule (already covered by its own test below, and
+      // already correctly implemented in teamProjection()): a starter who
+      // scores 0 (bye/DNP) is replaced by their real auto-substitute's
+      // score, if one applies. The baseline this test compares against must
+      // account for that too, or a real, correct substitution shows up here
+      // as a false "captain doubling is wrong" failure - that's exactly
+      // what the old plain `roundProj(player).expected` sum (no
+      // substitution awareness) used to do.
+      const baseTotalWithSubs = state.fieldSlots.reduce((s, { slot, player }) => {
+        const starterExpected = roundProj(player).expected;
+        const sub = subs[slot.id];
+        return s + (starterExpected > 0 ? starterExpected : (sub ? roundProj(sub).expected : 0));
+      }, 0);
       const withCaptainDouble = teamProjection();
 
       // Real rule: double the captain if they play; if they don't (the
@@ -29,7 +43,6 @@ test("team total doubles the real captain's score and reserve substitutions resp
       const doubleTarget = captainPlays ? captainPlayer : (vicePlayer && roundProj(vicePlayer).expected > 0 ? vicePlayer : null);
       const captainExpected = doubleTarget ? roundProj(doubleTarget).expected : 0;
 
-      const subs = autoEmergencySubstitutes(state);
       const substitutingNames = new Set(Object.values(subs).filter(Boolean).map(p => p.name));
 
       let nonByeGaps = 0, byeGaps = 0;
@@ -43,15 +56,15 @@ test("team total doubles the real captain's score and reserve substitutions resp
         .filter(card => card.querySelector(".formation-r-badge"))
         .map(card => card.querySelector(".formation-reserve-name")?.textContent || "");
 
-      return { plainSum, withCaptainDouble, captainExpected, substitutingNames: [...substitutingNames], badgedNames, nonByeGaps, byeGaps };
+      return { baseTotalWithSubs, withCaptainDouble, captainExpected, substitutingNames: [...substitutingNames], badgedNames, nonByeGaps, byeGaps };
     });
 
     assert.deepEqual(pageErrors, [], `expected zero uncaught JS exceptions, got: ${pageErrors.join(" | ")}`);
 
     assert.equal(
-      result.withCaptainDouble - result.plainSum,
+      result.withCaptainDouble - result.baseTotalWithSubs,
       result.captainExpected,
-      `expected teamProjection() to add exactly the doubling target's score on top of the plain sum - captain if they play, vice instead if the captain is a confirmed-bye loophole pick (target adds ${result.captainExpected}, actual diff was ${result.withCaptainDouble - result.plainSum})`
+      `expected teamProjection() to add exactly the doubling target's score on top of the substitution-aware base total - captain if they play, vice instead if the captain is a confirmed-bye loophole pick (target adds ${result.captainExpected}, actual diff was ${result.withCaptainDouble - result.baseTotalWithSubs})`
     );
 
     // Every badged reserve must genuinely be marked as substituting - never a badge with nothing real behind it.
