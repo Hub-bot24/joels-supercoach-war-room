@@ -7350,7 +7350,7 @@ const ProjectionEngine={
    reasons.push(label);
   }
   reasons.push(home?'Home fixture':'Away fixture');
-  return {expected:total,source:matchup.source,empirical:matchup.source.startsWith('empirical')};
+  return {expected:total,source:matchup.source,empirical:matchup.source.startsWith('empirical'),samples:matchup.samples||0,rounds:matchup.rounds||0};
  },
  opponentModifier(p,fixture,reasons=[]){return this.positionalMatchupImpact(p,fixture,reasons).expected},
  weatherForFixture(fixture,reasons=[]){const matches=App.weather?.matches||App.weather?.games||[];const round=this.fixtureRound(fixture);const home=String(fixture?.homeTeam||'').toUpperCase(),away=String(fixture?.awayTeam||'').toUpperCase();const exact=(matches||[]).find(m=>Number(m?.round||0)===round&&String(m?.homeTeam||'').toUpperCase()===home&&String(m?.awayTeam||'').toUpperCase()===away);if(exact)return {match:exact,estimated:false};const fallback=(matches||[]).find(m=>String(m?.venue||'')&&String(m.venue)===String(fixture?.venue||''))||null;reasons.push('Weather estimated');return {match:fallback||fixture,estimated:true}},
@@ -7515,7 +7515,7 @@ const ProjectionEngine={
    weightsUsed:baseInfo.weightsUsed,
    volatility,
    modifiers:{minutes:minutesMod,role:roleMod,opponent:positional.expected,positionalMatchup:positional.expected,weather:weather.expected,status:statusMod,goalKicking:gk.expected,teammateContext:teamContext.expected,teammateSynergy:teamContext.expected,aging:aging.expected,gameEnvironment},
-   positionalMatchup:{expected:positional.expected,source:positional.source,empirical:positional.empirical},
+   positionalMatchup:{expected:positional.expected,source:positional.source,empirical:positional.empirical,samples:positional.samples,rounds:positional.rounds},
    teammateSynergy:{expected:teamContext.expected,hub:teamContext.hub||null,hubOut:!!teamContext.hubOut},
    agingCurve:{expected:aging.expected,active:false},
    outliers:{high:outliers.high,low:outliers.low,ignored:outliers.ignored,capped:outliers.capped},
