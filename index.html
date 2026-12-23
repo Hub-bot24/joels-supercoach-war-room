@@ -4926,10 +4926,46 @@ a:focus-visible{
 
 #bye .bye-round-grid{
  display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-template-columns:repeat(auto-fit,minmax(420px,620px));
+ justify-content:center;
  gap:18px;
  margin-top:19px;
 }
+
+/* Real trade-target advice, shown only when a bye round has a genuine
+   shortfall with zero internal bench cover - see tradeTargetSuggestions()
+   in renderBye(). Chips carry real ProjectionEngine-ranked names, never
+   invented ones. */
+#bye .bye-trade-advice{
+ margin-top:16px;
+ padding:14px 16px;
+ border-radius:16px;
+ border:1px solid rgba(251,113,133,.22);
+ background:rgba(251,113,133,.05);
+}
+#bye .bye-trade-advice h4{
+ margin:0 0 10px;
+ color:#fda4af;
+ font-size:10px;
+ font-weight:950;
+ letter-spacing:.1em;
+ text-transform:uppercase;
+}
+#bye .bye-trade-slot{margin-bottom:12px}
+#bye .bye-trade-slot:last-of-type{margin-bottom:0}
+#bye .bye-trade-slot>span{display:block;margin-bottom:7px;color:#e6edf6;font-size:12px;font-weight:800}
+#bye .bye-trade-targets{display:flex;flex-wrap:wrap;gap:7px}
+#bye .bye-trade-chip{
+ display:flex;flex-direction:column;gap:2px;
+ padding:7px 11px;border-radius:11px;
+ background:rgba(255,255,255,.05);
+ border:1px solid rgba(255,255,255,.08);
+}
+#bye .bye-trade-chip b{color:#fff;font-size:12.5px;font-weight:850}
+#bye .bye-trade-chip span{color:#93a5c9;font-size:10.5px;font-family:var(--font-mono)}
+#bye .bye-lockout-cue{margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);color:#fda4af;font-size:12px;font-weight:700;line-height:1.5}
+#bye .bye-lockout-cue b{color:#fff}
+#bye .bye-lockout-cue.is-passed{color:#93a5c9}
 
 #bye .bye-round-card{
  overflow:hidden;
@@ -9532,10 +9568,61 @@ function statusDetailHtml(p,round=App.round){
   if(inj&&!lines.includes(inj))lines.push(inj);
   return lines.length?`<span class="small">${esc(lines.join(' | '))}</span>`:'';
 }
+// Real lock-in timing for a bye-round shortfall: the earliest real kickoff
+// of that round from fixtures.json, which is the real moment trading for
+// that round becomes impossible for the first-playing team. Grounded in
+// the same fixtures data and flattenFixtures()/fixtureRoundValue()/
+// fixtureTimeValue() helpers the rest of the app already uses - never a
+// guessed or hardcoded date.
+function earliestKickoffForRound(round){
+ const fixtures=typeof flattenFixtures==='function'?flattenFixtures(App.fixtures||[]):[];
+ const times=fixtures
+  .filter(m=>fixtureRoundValue(m)===Number(round))
+  .map(fixtureTimeValue)
+  .filter(Number.isFinite);
+ return times.length?Math.min(...times):null;
+}
+function byeLockoutCueHtml(round){
+ const ts=earliestKickoffForRound(round);
+ if(!Number.isFinite(ts))return '';
+ const now=Date.now();
+ const label=playerCardKickoffLabel({kickoffLocal:new Date(ts).toISOString()});
+ if(ts<=now)return `<p class="bye-lockout-cue is-passed">First Round ${esc(round)} kickoff (${esc(label)}) has already passed - check live team lists before trading.</p>`;
+ const days=Math.round((ts-now)/86400000);
+ const dayLabel=days<=0?'today':`${days} day${days===1?'':'s'} away`;
+ return `<p class="bye-lockout-cue">Trade before the first Round ${esc(round)} kickoff: <b>${esc(label)}</b> (${esc(dayLabel)}).</p>`;
+}
+// Real trade-target suggestions when a slot has zero internal bench cover:
+// scans every real player this app knows about (not just the user's own
+// roster), excludes anyone already owned, requires a real confirmed-available
+// status for that exact round, and ranks by the app's own real
+// ProjectionEngine output for that round - never an invented name or score.
+function tradeTargetSuggestions(slot,round,ownedNames,limit=3){
+ const owned=new Set(ownedNames);
+ return App.players
+  .filter(pl=>pl?.name&&!owned.has(pl.name)&&eligible(pl,slot))
+  .map(pl=>{
+   const st=availabilityStatus(pl,round);
+   if(!st?.available)return null;
+   const pr=ProjectionEngine.project(pl,round);
+   if(!pr||!Number.isFinite(pr.expected))return null;
+   return {name:pl.name,team:String(pl.team||pl.club||'').trim(),expected:pr.expected};
+  })
+  .filter(Boolean)
+  .sort((a,b)=>b.expected-a.expected)
+  .slice(0,limit);
+}
+function tradeTargetChipsHtml(targets){
+ if(!targets.length)return '';
+ return `<div class="bye-trade-targets">
+  ${targets.map(t=>`<span class="bye-trade-chip"><b>${esc(t.name)}</b><span>${esc(t.team)} &middot; proj ${esc(t.expected)}</span></span>`).join('')}
+ </div>`;
+}
 function renderBye(){
  const tp=teamPlayers();
  const currentRound=Number(App.round||1);
  const rounds=Array.from({length:27-currentRound+1},(_,i)=>currentRound+i);
+ const ownedNames=tp.map(p=>p.name);
 
  const classify=(st)=>{
   const key=String(st?.key||'').toLowerCase().replace(/[\s-]+/g,'_');
@@ -9647,6 +9734,7 @@ function renderBye(){
     <span>Squad rules</span>
     <b>18 normal</b>
     <b>13 major bye</b>
+    <b>${esc(rounds.length)} round${rounds.length===1?'':'s'} left</b>
    </div>
   </header>
 
@@ -9703,6 +9791,7 @@ function renderBye(){
     let detail='';
     let starterCover=null;
     let reserveCover=null;
+    let tradeAdviceHtml='';
 
     if(major){
      covered=Math.min(target,playable.length);
@@ -9714,6 +9803,15 @@ function renderBye(){
      action=shortfall>0
       ? `Add ${shortfall} playable player${shortfall===1?'':'s'} before this round.`
       : 'Major bye target covered.';
+
+     if(shortfall>0){
+      const targets=tradeTargetSuggestions({accept:['ANY']},r,ownedNames,4);
+      tradeAdviceHtml=`<div class="bye-trade-advice">
+       <h4>Real trade targets (any position)</h4>
+       ${tradeTargetChipsHtml(targets)}
+       ${byeLockoutCueHtml(r)}
+      </div>`;
+     }
     }else{
      const legal=legalStarterCover(playable);
 
@@ -9746,6 +9844,32 @@ function renderBye(){
      action=shortfall>0
       ? `${legal.missing.length?`Cover ${missingText}`:''}${legal.missing.length&&reserveShort?' and ':''}${reserveShort?`add ${reserveShort} reserve cover`:''}.`
       : 'Legal 18-player squad covered.';
+
+     if(shortfall>0){
+      const uniqueMissing=[...new Map(legal.missing.map(slot=>[slot.short,slot])).values()];
+      const slotSections=uniqueMissing.map(slot=>{
+       const targets=tradeTargetSuggestions(slot,r,ownedNames,3);
+       return `<div class="bye-trade-slot">
+        <span>No internal cover at ${esc(slot.short)}</span>
+        ${tradeTargetChipsHtml(targets)}
+       </div>`;
+      }).join('');
+      let reserveSection='';
+      if(reserveShort>0){
+       const targets=tradeTargetSuggestions({accept:['ANY']},r,ownedNames,3);
+       reserveSection=`<div class="bye-trade-slot">
+        <span>${esc(reserveShort)} reserve slot${reserveShort===1?'':'s'} short</span>
+        ${tradeTargetChipsHtml(targets)}
+       </div>`;
+      }
+      if(slotSections||reserveSection){
+       tradeAdviceHtml=`<div class="bye-trade-advice">
+        <h4>Real trade targets</h4>
+        ${slotSections}${reserveSection}
+        ${byeLockoutCueHtml(r)}
+       </div>`;
+      }
+     }
     }
 
     const danger=shortfall>0;
@@ -9820,6 +9944,8 @@ function renderBye(){
        'risk'
       )}
      </div>
+
+     ${tradeAdviceHtml}
 
      <footer class="bye-action ${danger?'is-danger':'is-covered'}">
       <div class="bye-action-mark">${danger?'!':'OK'}</div>
