@@ -2975,6 +2975,18 @@ html,body{width:100%;min-height:100%;overflow-x:hidden;background:#02050b!import
 .explorer-filter{border:1px solid #29405f;background:#10213a;color:#dbeafe;border-radius:999px;padding:7px 10px;font-weight:900;cursor:pointer}
 .explorer-filter.active{background:#58a6ff;color:#06101d;border-color:#8cc6ff}
 .explorer-filter b{margin-left:5px;color:inherit}
+#explorer .explorer-result{display:flex;align-items:flex-start;gap:10px;padding-left:4px}
+#explorer .explorer-rank-col{flex:0 0 auto;width:30px;display:flex;justify-content:center;padding-top:2px}
+#explorer .explorer-rank-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:7px;font-size:11px;font-weight:900;font-family:var(--font-mono);color:#93a5c9}
+#explorer .explorer-rank-top .explorer-rank-badge{color:#0b1626}
+#explorer .explorer-rank-1 .explorer-rank-badge{background:linear-gradient(135deg,#ffe28a,#d4a017);box-shadow:0 0 14px rgba(212,160,23,.55)}
+#explorer .explorer-rank-2 .explorer-rank-badge{background:linear-gradient(135deg,#eef2f8,#aab7c9);box-shadow:0 0 12px rgba(170,183,201,.4)}
+#explorer .explorer-rank-3 .explorer-rank-badge{background:linear-gradient(135deg,#e3b58a,#b2764a);box-shadow:0 0 12px rgba(178,118,74,.4)}
+#explorer .explorer-rank-top{background:linear-gradient(90deg,rgba(56,189,248,.07),transparent 65%);border-radius:var(--radius-md)}
+#explorer .explorer-result-body{flex:1 1 auto;min-width:0}
+#explorer .explorer-expected-cell{position:relative;display:inline-flex;align-items:center;padding:2px 8px 2px 0;min-width:70px}
+#explorer .explorer-expected-bar{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,rgba(56,189,248,.3),rgba(56,189,248,.07));z-index:0}
+#explorer .explorer-expected-cell b{position:relative;z-index:1;padding-left:6px}
 /* =========================================================
    PLAYER PROFILE MODAL
    Click/tap player name opens profile. Card body still drags.
@@ -10444,13 +10456,23 @@ function updateExplorer(){
     ? '<p class="small explorer-default-heading">Top 40 by expected score this round - search or filter above to narrow it down.</p>'
     : '';
 
-  box.innerHTML = heading + (res.map(row => {
+  // Real relative-value bar: every row here is already sorted by its own
+  // real projected expected score, so the bar width is just that same
+  // number expressed relative to the highest one currently on screen -
+  // nothing invented, nothing re-derived. Math.max(1,...) only guards the
+  // all-zero case (e.g. a bye-heavy filter) from dividing by zero.
+  const maxExplorerExpected = Math.max(1, ...res.map(row => row.pr.expected || 0));
+
+  box.innerHTML = heading + (res.map((row, i) => {
     const p = row.p;
     const pr = row.pr;
+    const rank = i + 1;
+    const rankCls = rank <= 3 ? ` explorer-rank-top explorer-rank-${rank}` : '';
+    const barPct = Math.max(4, Math.round((pr.expected || 0) / maxExplorerExpected * 100));
     const weather = weatherLine(p);
     const detail = typeof statusDetailHtml === 'function' ? statusDetailHtml(p) : '';
     const gkNote = (pr.reasons || []).find(r => /kick/i.test(r)) || 'No goal-kicking boost';
-    return `<div class="result"><span class="explorer-player-line">${teamIconHtml(p,'explorer-team-badge')}<b class="player-name-link" role="button" tabindex="0" onpointerdown="event.preventDefault();event.stopPropagation();event.stopImmediatePropagation()" onclick="event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();openPlayerCard('${window.jsq(p.name)}')">${esc(p.name)}</b> ${statusPill(p)} <span class="small">${esc(positionText(p))} - ${esc(p.team||'')}</span></span><br>Price: ${money(p.price)} | Avg: ${safeNum(p.avg||p.average)} | BE: ${p.be??p.breakEven??'N/A'}<br>Floor ${pr.floor} / <b>Expected ${pr.expected}</b> / Ceiling ${pr.ceiling}<br>${weather?`<span class="small">${weather}</span><br>`:''}${detail?detail+'<br>':''}<span class="small">${esc(gkNote)}</span></div>`;
+    return `<div class="result explorer-result${rankCls}"><div class="explorer-rank-col"><span class="explorer-rank-badge">${rank}</span></div><div class="explorer-result-body"><span class="explorer-player-line">${teamIconHtml(p,'explorer-team-badge')}<b class="player-name-link" role="button" tabindex="0" onpointerdown="event.preventDefault();event.stopPropagation();event.stopImmediatePropagation()" onclick="event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();openPlayerCard('${window.jsq(p.name)}')">${esc(p.name)}</b> ${statusPill(p)} <span class="small">${esc(positionText(p))} - ${esc(p.team||'')}</span></span><br>Price: ${money(p.price)} | Avg: ${safeNum(p.avg||p.average)} | BE: ${p.be??p.breakEven??'N/A'}<br>Floor ${pr.floor} / <span class="explorer-expected-cell"><span class="explorer-expected-bar" style="width:${barPct}%"></span><b>Expected ${pr.expected}</b></span> / Ceiling ${pr.ceiling}<br>${weather?`<span class="small">${weather}</span><br>`:''}${detail?detail+'<br>':''}<span class="small">${esc(gkNote)}</span></div></div>`;
   }).join('') || '<div class="wr-empty"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><div class="wr-empty-title">No matches</div><div class="wr-empty-sub">Try a different name, or clear the filter above to see the real top 40.</div></div>');
 }
 
