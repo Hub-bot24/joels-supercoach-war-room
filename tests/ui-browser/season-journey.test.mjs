@@ -217,7 +217,7 @@ test("Season tab renders a real chart once 2+ rounds are scored, and lists a pen
       return {
         hasChart: Boolean(box.querySelector(".season-chart-svg")),
         text: box.textContent,
-        pendingRows: box.querySelectorAll(".season-round-pending").length
+        pendingRows: box.querySelectorAll(".season-round-tracking").length
       };
     });
 
@@ -225,7 +225,7 @@ test("Season tab renders a real chart once 2+ rounds are scored, and lists a pen
     assert.ok(result.hasChart, "expected a real chart once 2 rounds are scored");
     assert.ok(result.text.includes("2") && result.text.includes("Rounds Scored"));
     assert.ok(result.text.includes("1530") || result.text.includes("Average Score"), "expected an average score stat");
-    assert.equal(result.pendingRows, 1, "expected exactly the one unscored round to show as Pending");
+    assert.equal(result.pendingRows, 1, "expected exactly the one unscored round to show as Tracking (never a guessed score)");
   } finally {
     await close();
   }
