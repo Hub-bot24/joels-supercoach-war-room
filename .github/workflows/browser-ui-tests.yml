@@ -28,7 +28,14 @@ concurrency:
 
 jobs:
   browser-ui-tests:
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: GitHub moved ubuntu-latest to the 26.04
+    # image on 2026-12-22, which Playwright 1.56.1 (pinned in package.json)
+    # doesn't support ("ERROR: Playwright does not support chromium on
+    # ubuntu26.04-x64") - confirmed via a real workflow_dispatch run
+    # directly against main, unrelated to any PR's diff. Pin to a
+    # Playwright-supported image instead of bumping Playwright itself,
+    # which would risk unrelated behavior changes.
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Check out repository
