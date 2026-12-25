@@ -1,7 +1,7 @@
 # SuperCoach War Room status changes — Round 27
 
-Detected: 2026-12-24T21:38:39.410Z
+Detected: 2026-12-25T08:42:39.848Z
 
-- **Luke Brooks** (MAN): EXPECTED → INJURED
-  - Knee confirmed near player on injury article (Zero Tackle): Next season.
-  - Source: Zero Tackle, Zero Tackle, Zero Tackle, Zero Tackle, Zero Tackle, Zero Tackle, Zero Tackle, Zero Tackle, Zero Tackle, Zero Tackle, Zero Tackle, Zero Tackle, Zero Tackle, Zero Tackle, Zero Tackle, Zero Tackle, Zero Tackle, Zero Tackle, Zero Tackle, Zero Tackle
+- **Luke Brooks** (MAN): INJURED → EXPECTED
+  - No current club team-list truth. Source missing/uncertain; treated as expected, not confirmed NOT_NAMED.
+  - Source: Current club team-list not confirmed

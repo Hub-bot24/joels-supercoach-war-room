@@ -1,6 +1,24 @@
 {
-  "updated": "2026-12-25T01:52:36.411Z",
+  "updated": "2026-12-25T08:42:39.848Z",
   "round": 27,
-  "newChanges": [],
+  "newChanges": [
+    {
+      "player": "Luke Brooks",
+      "team": "MAN",
+      "from": "INJURED",
+      "to": "EXPECTED",
+      "reason": "No current club team-list truth. Source missing/uncertain; treated as expected, not confirmed NOT_NAMED.",
+      "detectedAt": "2026-12-25T08:42:39.848Z",
+      "sources": [
+        {
+          "type": "source_missing",
+          "name": "Current club team-list not confirmed",
+          "url": "data/status_truth.json",
+          "updatedAt": "2026-12-25T08:42:39.848Z"
+        }
+      ],
+      "round": 27
+    }
+  ],
   "allChangeCount": 500
 }
